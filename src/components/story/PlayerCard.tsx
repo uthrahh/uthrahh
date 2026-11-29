@@ -15,15 +15,15 @@ import { site } from "@/lib/data/site";
 import { skills } from "@/lib/data/skills";
 
 const SIDES = {
-  data: {
-    label: "Data",
-    blurb: "Pipelines, lakehouses and the analytics on top.",
-    categories: ["Data Engineering", "Data & BI", "Cloud & Tools"],
-  },
   app: {
     label: "App",
     blurb: "Backends, APIs and the interfaces people use.",
     categories: ["Backend & APIs", "Frontend", "Databases"],
+  },
+  data: {
+    label: "Data",
+    blurb: "Pipelines, lakehouses and the analytics on top.",
+    categories: ["Data Engineering", "Data & BI", "Cloud & Tools"],
   },
 } as const;
 
@@ -70,7 +70,7 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
 }
 
 export function PlayerCard() {
-  const [side, setSide] = useState<Side>("data");
+  const [side, setSide] = useState<Side>("app");
   const openResume = useResumeModal();
   const card = useRef<HTMLElement>(null);
 
@@ -137,9 +137,9 @@ export function PlayerCard() {
               />
               <p className="mt-5 text-[2rem] font-black uppercase leading-none tracking-tight text-ink">{site.name}</p>
               <p className="mt-3 font-mono text-[12px] font-semibold uppercase leading-relaxed tracking-[0.14em] text-accent-strong">
-                Data engineer
-                <br />
                 Freelance app developer
+                <br />
+                Data engineer
               </p>
               <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-faint">
                 B.Tech CSE · VIT · 2027
@@ -150,14 +150,19 @@ export function PlayerCard() {
           <div className="min-w-0">
             <div className="space-y-5 text-[clamp(1rem,0.4vw+0.9rem,1.2rem)] leading-relaxed text-ink-muted" data-reveal="">
               <p>
-                <span className="font-semibold text-ink">Professional data engineer.</span> At KaarTech I built a tested PySpark
-                pipeline into a Power BI star schema, designed the Medallion architecture for an EV fleet Lakehouse, and shipped
-                Sentinel, a pipeline observability app running on a live Databricks workspace.
+                <span className="font-semibold text-ink">Freelance application developer.</span> I build web apps that replace
+                the spreadsheet, WhatsApp group or manual step a team has outgrown. At AIC-CIIC that meant an ERP that became
+                the incubation centre&apos;s system of record, a booking system for labs and halls used by 140+ startups, and a
+                WhatsApp agent that turns daily updates into tracked tasks. I take a project from requirements to deployment
+                myself, in Django, FastAPI, Next.js or React on PostgreSQL, and hand over code that is tested and easy for the
+                next developer to pick up. Alongside client work I build my own products, like Luma and Abov.
               </p>
               <p>
-                <span className="font-semibold text-ink">Freelance application developer.</span> I build full-stack products
-                end to end, from the database and API to the interface: Django, FastAPI, Next.js and React, with the same
-                habits I bring to pipelines: tests first, everything observable.
+                <span className="font-semibold text-ink">Data engineer.</span> I&apos;m good at the unglamorous middle of
+                analytics: getting raw data clean, modelled and reliable enough that the numbers on a dashboard hold up. I work
+                in PySpark, Databricks, Delta Lake and SQL, design Medallion lakehouses and star schemas, and test pipelines the
+                way I test apps. At KaarTech I used that on a sales analytics pipeline into Power BI, an EV fleet Lakehouse, and
+                Sentinel, a tool that watches Databricks jobs and helps fix them when they fail.
               </p>
               <p>
                 Final-year CSE at VIT, chairperson of the Open Source Programming Club (250+ members), and 1st of 500
