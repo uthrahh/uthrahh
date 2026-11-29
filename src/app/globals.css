@@ -928,32 +928,19 @@ body::after {
   }
 }
 
-/* the skills lamp room (see SkillsLamp.tsx) */
-.lamp-pinned {
-  display: none;
-}
-.lamp-static {
-  display: block;
-}
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .lamp-pinned {
-    display: block;
-  }
-  .lamp-static {
-    display: none;
-  }
-}
+/* the skills room: one pendant lamp per skill set (see SkillsLamp.tsx) */
 .skillcard {
-  opacity: 0.2;
-  filter: brightness(0.55) saturate(0.6);
+  opacity: 0.45;
+  filter: brightness(0.7) saturate(0.6);
   border-color: #2b3341;
   transition:
-    opacity 0.6s ease,
-    filter 0.6s ease,
-    border-color 0.6s ease,
-    box-shadow 0.6s ease;
+    opacity 0.6s ease var(--d, 0ms),
+    filter 0.6s ease var(--d, 0ms),
+    border-color 0.6s ease var(--d, 0ms),
+    box-shadow 0.6s ease var(--d, 0ms);
 }
-.skillcard[data-lit="true"] {
+.lampcard[data-on="true"] .skillcard,
+.lampcard:hover .skillcard {
   opacity: 1;
   filter: none;
   border-color: #ff6a13;
@@ -961,20 +948,64 @@ body::after {
     0 0 0 1px rgba(255, 106, 19, 0.35),
     0 30px 80px -30px rgba(255, 150, 60, 0.55);
 }
-.skills-glow {
-  background: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(255, 210, 150, 0.4), transparent 70%);
-  opacity: 0;
-  transition: opacity 0.8s ease;
+.lampcard:hover .skillcard {
+  transition-delay: 0ms;
 }
-.skills-room.is-bright .skills-glow {
+.lamp-beam {
+  width: 108%;
+  height: 210px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, rgba(255, 216, 160, 0.34), rgba(255, 181, 71, 0.08) 60%, rgba(255, 181, 71, 0) 100%);
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.lampcard[data-on="true"] .lamp-beam {
+  opacity: 1;
+  animation: lamp-flicker 0.7s linear var(--d, 0ms) both;
+}
+.lampcard:hover .lamp-beam {
   opacity: 1;
 }
-.skills-room.is-bright .lamp__cone,
-.skills-room.is-filtered .lamp__cone {
-  opacity: 0 !important;
+.lamp-bulb {
+  fill: #3a4456;
+  transition: fill 0.4s ease var(--d, 0ms);
 }
-.skills-room .lamp__cone {
-  transition: opacity 0.5s ease;
+.lampcard[data-on="true"] .lamp-bulb,
+.lampcard:hover .lamp-bulb {
+  fill: #ffe2b8;
+}
+.lamp-pendant {
+  overflow: visible;
+  transform-origin: 50% 0;
+  transition: filter 0.4s ease var(--d, 0ms);
+}
+.lampcard[data-on="true"] .lamp-pendant,
+.lampcard:hover .lamp-pendant {
+  filter: drop-shadow(0 6px 10px rgba(255, 200, 120, 0.55));
+}
+.lampcard:hover .lamp-pendant {
+  animation: lamp-sway 1.4s ease-in-out;
+}
+@keyframes lamp-flicker {
+  0% { opacity: 0; }
+  12% { opacity: 0.9; }
+  20% { opacity: 0.15; }
+  34% { opacity: 1; }
+  44% { opacity: 0.45; }
+  60%, 100% { opacity: 1; }
+}
+@keyframes lamp-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(4deg); }
+  60% { transform: rotate(-3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lampcard[data-on="true"] .lamp-beam,
+  .lampcard:hover .lamp-pendant {
+    animation: none;
+  }
 }
 
 .bigname__l {
@@ -1052,11 +1083,3 @@ body::after {
   }
 }
 
-/* the lamp sits dark while a side or "all" is spotlit */
-.skills-room .lamp {
-  transition: opacity 0.6s ease;
-}
-.skills-room.is-bright .lamp,
-.skills-room.is-filtered .lamp {
-  opacity: 0.22;
-}

@@ -47,7 +47,7 @@ export function SectionHeading({
         ) : null}
         <h2
           data-mask=""
-          className="shrink-0 text-[clamp(1.9rem,4.6vw,3.4rem)] font-black uppercase leading-none tracking-tight text-ink"
+          className="min-w-0 text-[clamp(1.9rem,4.6vw,3.4rem)] [overflow-wrap:anywhere] sm:shrink-0 font-black uppercase leading-none tracking-tight text-ink"
         >
           <Mask>{heading}</Mask>
         </h2>
