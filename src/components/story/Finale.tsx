@@ -5,7 +5,7 @@ import { Mask } from "@/components/ui";
 import { Container } from "@/components/Container";
 import { EmailCopy } from "@/components/EmailCopy";
 import { useResumeModal } from "@/components/ResumeModalProvider";
-import { ArrowUpRight, GITHUB_MARK_PATH, GitHubIcon, LinkedInIcon, SubstackIcon } from "@/components/icons";
+import { ArrowUpRight, GITHUB_MARK_PATH, GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { site } from "@/lib/data/site";
 
 /** The cat signal: a beam of orange light with the GitHub cat at its source. */
@@ -132,7 +132,6 @@ export function Finale() {
               {[
                 { href: site.github, label: "GitHub", icon: <GitHubIcon /> },
                 { href: site.linkedin, label: "LinkedIn", icon: <LinkedInIcon size={17} /> },
-                { href: site.substack, label: "Substack", icon: <SubstackIcon size={15} /> },
               ].map((l) => (
                 <a
                   key={l.label}

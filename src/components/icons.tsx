@@ -32,14 +32,6 @@ export function LinkedInIcon({ size = 18, ...p }: IconProps) {
   );
 }
 
-export function SubstackIcon({ size = 18, ...p }: IconProps) {
-  return (
-    <svg {...base(size, p)} fill="currentColor">
-      <path d="M22.54 8.25H1.46V5.4h21.08v2.85Zm-21.08 2.7V24L12 18.05 22.54 24V10.95H1.46ZM22.54 0H1.46v2.84h21.08V0Z" />
-    </svg>
-  );
-}
-
 export function ArrowUpRight({ size = 16, ...p }: IconProps) {
   return (
     <svg {...base(size, p)} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">

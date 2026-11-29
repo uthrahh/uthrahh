@@ -7,8 +7,6 @@ export const site = {
   email: "uthrahrk@gmail.com",
   github: "https://github.com/uthrahh",
   linkedin: "https://www.linkedin.com/in/uthrah-rk",
-  substack: "https://substack.com/@uthrahhh",
-  substackFeed: "https://uthrahhh.substack.com/feed",
   resumeAvailable: true,
   // One entry opens that file directly in a new tab; two or more bring up a
   // "pick a resume" popup first. To update the resume, overwrite the PDF in /public.

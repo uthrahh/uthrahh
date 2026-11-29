@@ -8,7 +8,7 @@ import { EmailCopy } from "@/components/EmailCopy";
 import { ProtectedPhoto } from "@/components/ProtectedPhoto";
 import { SkillChip } from "@/components/SkillChip";
 import { useResumeModal } from "@/components/ResumeModalProvider";
-import { FileIcon, GitHubIcon, LinkedInIcon, SubstackIcon } from "@/components/icons";
+import { FileIcon, GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { experience } from "@/lib/data/experience";
 import { projects } from "@/lib/data/projects";
 import { site } from "@/lib/data/site";
@@ -226,7 +226,6 @@ export function PlayerCard() {
               {[
                 { href: site.github, label: "GitHub", icon: <GitHubIcon /> },
                 { href: site.linkedin, label: "LinkedIn", icon: <LinkedInIcon size={17} /> },
-                { href: site.substack, label: "Substack", icon: <SubstackIcon size={15} /> },
               ].map((l) => (
                 <a
                   key={l.label}

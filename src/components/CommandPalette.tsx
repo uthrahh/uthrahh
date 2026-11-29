@@ -148,7 +148,6 @@ function Palette({ onClose }: { onClose: () => void }) {
         : []),
       { id: "l-github", group: "Links", label: "GitHub", hint: "github.com/uthrahh", run: ext(site.github) },
       { id: "l-linkedin", group: "Links", label: "LinkedIn", hint: "in/uthrah-rk", run: ext(site.linkedin) },
-      { id: "l-substack", group: "Links", label: "Substack", hint: "@uthrahhh", run: ext(site.substack) },
     ];
   }, [copied, onClose, openProject, openResume, pathname, router]);
 
