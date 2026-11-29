@@ -16,12 +16,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = json.load(open(os.path.join(HERE, "stats-fonts.json")))
 
 THEMES = {
-    "dark": dict(raised="#1a1a15", sunken="#12120f", border="#2c2b24", border2="#3c3b31", ink="#efeee6",
-                 muted="#a9a89b", faint="#85847a", accent2="#e07a1f", bar="#d95926", other="#6f6e64",
-                 series=["#d95926", "#3987e5", "#c98500", "#199e70", "#9085e9"]),
-    "light": dict(raised="#fbfaf6", sunken="#f1eee5", border="#dbd7ca", border2="#c3bfae", ink="#16181a",
-                  muted="#55564f", faint="#6f7066", accent2="#b34a00", bar="#eb6834", other="#a9a79c",
-                  series=["#eb6834", "#2a78d6", "#eda100", "#1baf7a", "#4a3aa7"]),
+    "dark": dict(raised="#161b23", sunken="#0f1217", border="#2b3341", border2="#3a4456", ink="#f4f1ea",
+                 muted="#bdb8ab", faint="#8d96a6", accent2="#ff8a3d", bar="#ff6a13", other="#5d6675",
+                 series=["#ff6a13", "#5b9bd5", "#ffb547", "#49b86f", "#a99cf0"]),
+    "light": dict(raised="#fbf9f4", sunken="#eae6dd", border="#d6cfc0", border2="#bdb4a2", ink="#16130f",
+                  muted="#4a443c", faint="#6f685d", accent2="#c2450a", bar="#ff6a13", other="#a9a294",
+                  series=["#ff6a13", "#2b6cb0", "#c98500", "#2f7d47", "#5a4bb0"]),
 }
 
 QUERY = """

@@ -3,22 +3,26 @@ import os
 from collections import defaultdict
 from xml.sax.saxutils import escape
 
-from fonts import font_face_css, width, wrap
+import json
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+from fonts import font_face_css, stats_bundle, width, wrap
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "out")
+
+# Same palette as uthrahrk.vercel.app: night / paper, orange and amber.
 THEMES = {
     "dark": dict(
-        raised="#1a1a15", sunken="#12120f", border="#2c2b24", border2="#3c3b31",
-        ink="#efeee6", muted="#a9a89b", faint="#85847a", accent="#cc5500", accent2="#e07a1f",
-        cool="#6ca9e0", ok="#7fb069", bronze="#c07a45", silver="#b9c0c6", gold="#e0b54a",
-        glow=0.22, dots="#34332b",
+        raised="#161b23", sunken="#0f1217", border="#2b3341", border2="#3a4456",
+        ink="#f4f1ea", muted="#bdb8ab", faint="#8d96a6", accent="#ff6a13", accent2="#ff8a3d",
+        amber="#ffb547", cool="#5b9bd5", ok="#49b86f", bronze="#c07a45", silver="#a9b4c2", gold="#e0a62a",
+        glow=0.24, dots="#232a35",
     ),
     "light": dict(
-        raised="#fbfaf6", sunken="#f1eee5", border="#dbd7ca", border2="#c3bfae",
-        ink="#16181a", muted="#55564f", faint="#6f7066", accent="#cc5500", accent2="#b34a00",
-        cool="#2b6cb0", ok="#3f7d3a", bronze="#9a5a2a", silver="#66707a", gold="#9c6f07",
-        glow=0.12, dots="#dcd8cb",
+        raised="#fbf9f4", sunken="#eae6dd", border="#d6cfc0", border2="#bdb4a2",
+        ink="#16130f", muted="#4a443c", faint="#6f685d", accent="#ff6a13", accent2="#c2450a",
+        amber="#a86a00", cool="#2b6cb0", ok="#2f7d47", bronze="#9a5a2a", silver="#66707a", gold="#9c6f07",
+        glow=0.14, dots="#ded8cc",
     ),
 }
 
@@ -122,7 +126,7 @@ def pill(d, x, y, label, fam, size, h, fill, stroke, color, padx=12, dot=None, c
 
 # ------------------------------------------------------------------ hero
 def hero(theme):
-    d = Doc(1200, 440, theme, "Pavithra Uthrah R K — Data Engineering, Backend Systems, Applied ML")
+    d = Doc(1200, 440, theme, "Pavithra Uthrah R K — Freelance app developer and data engineer")
     t = d.t
     d.add(card_bg(d))
     d.add(texture(d, 1010, 60, 460))
@@ -133,28 +137,28 @@ def hero(theme):
     cur_x = x + 22 + width("~/uthrahh whoami ", "Mono", 18)
     d.add(f'<rect class="blink" x="{cur_x:.1f}" y="78" width="10" height="20" fill="{t["accent2"]}"/>')
     # name
-    d.add(d.text(x - 3, 170, "Pavithra Uthrah R K", "SansBold", 60, t["ink"], extra='letter-spacing="-1"'))
-    d.add(d.spans(x, 218, [("Data Engineer", "SansMed", t["accent2"]),
-                           ("  ·  Backend Systems  ·  Applied ML", "SansMed", t["muted"])], 24))
-    d.add(d.text(x, 270, "I build pipelines that business teams can trust.", "Serif", 25, t["ink"]))
+    d.add(d.text(x - 3, 168, "Pavithra Uthrah R K", "SansBold", 54, t["ink"], extra='letter-spacing="-1"'))
+    d.add(d.spans(x, 214, [("Freelance app developer", "SansMed", t["accent2"]),
+                           ("  ·  Data engineer", "SansMed", t["muted"])], 24))
+    d.add(d.text(x, 262, "Apps, and the data behind them.", "Sans", 25, t["ink"]))
     # chips
-    cx, cy = x, 316
-    for label in ["B.Tech CSE @ VIT Chennai '27", "Data Engineer Intern @ KaarTech", "SDE Intern @ AIC-CIIC",
-                  "1st place @ HackHub'25"]:
+    cx, cy = x, 308
+    for label in ["B.Tech CSE @ VIT '27", "SDE Intern @ AIC-CIIC", "Data Engineer Intern @ KaarTech",
+                  "1st of 500 teams @ HackHub'25"]:
         w = width(label, "Mono", 14) + 28
-        if cx + w > 700:
+        if cx + w > 720:
             cx, cy = x, cy + 46
         s, w = pill(d, cx, cy, label, "Mono", 14, 34, t["sunken"], t["border"], t["muted"], padx=14)
         d.add(s)
         cx += w + 10
 
-    # medallion pipeline
+    # one request, from the screen down to the numbers it ends up in
     nodes = [
-        ("SOURCES", "SAP · APIs · flat files", t["faint"]),
-        ("BRONZE", "ingest · schema on read", t["bronze"]),
-        ("SILVER", "validate · dedupe · DQ checks", t["silver"]),
-        ("GOLD", "star schema · KPIs", t["gold"]),
-        ("SERVE", "Power BI · REST APIs", t["accent2"]),
+        ("INTERFACE", "Next.js · React · Tailwind", t["accent2"]),
+        ("API", "FastAPI · Django · Express", t["amber"]),
+        ("DATABASE", "PostgreSQL · SQLite", t["gold"]),
+        ("PIPELINE", "PySpark · Databricks · Delta", t["silver"]),
+        ("INSIGHT", "Power BI · DAX · Tableau", t["ok"]),
     ]
     nx, ny, nw, nh, gap = 830, 44, 306, 56, 14
     port_x = nx - 26
@@ -172,10 +176,10 @@ def hero(theme):
             d.add(f'<circle class="pulse" style="animation-delay:{i * 0.45:.2f}s" cx="{nx + nw - 20}" cy="{y0 + nh / 2}" r="4.5" fill="{t["ok"]}"/>')
     # particles flowing down the spine, colour shifting per layer
     dur = 4.2
-    cols = ";".join([t["faint"], t["bronze"], t["silver"], t["gold"], t["accent2"]])
+    cols = ";".join(col for _, _, col in nodes)
     for k in range(4):
         d.add(
-            f'<circle r="4.5" fill="{t["faint"]}" opacity="0">'
+            f'<circle r="4.5" fill="{nodes[0][2]}" opacity="0">'
             f'<animateMotion dur="{dur}s" begin="{k * dur / 4:.2f}s" repeatCount="indefinite" path="M{port_x},{ys[0]} V{ys[-1]}"/>'
             f'<animate attributeName="fill" dur="{dur}s" begin="{k * dur / 4:.2f}s" repeatCount="indefinite" values="{cols}" calcMode="discrete" keyTimes="0;0.2;0.45;0.7;0.92"/>'
             f'<animate attributeName="opacity" dur="{dur}s" begin="{k * dur / 4:.2f}s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.94;1"/>'
@@ -204,23 +208,24 @@ def header(theme, num, title, caption):
 def about(theme):
     t = THEMES[theme]
     K, V, C, P = t["accent2"], t["ink"], t["faint"], t["muted"]
-    why = ("I care about the why behind a system as much as the system itself: what a business needed to "
-           "see clearly enough to make a decision, and what the data platform had to get right for that to happen.")
+    why = ("Every number on a screen came from somewhere, and I like knowing where. So I usually build both: "
+           "the pipeline that makes the number, and the app that shows it.")
     rows = [
         ("cmd", "cat about.yaml"),
         ("kv", "name", "Pavithra Uthrah R K", None),
-        ("kv", "studying", "B.Tech CSE @ Vellore Institute of Technology, Chennai (2027)", None),
-        ("kv", "focus", "Data engineering: pipelines, lakehouse architecture, BI", None),
-        ("kv", "also", "Backend systems (FastAPI, Django) and applied ML", None),
+        ("kv", "role", "Freelance app developer · Data engineer", None),
+        ("kv", "studying", "B.Tech CSE @ Vellore Institute of Technology (2027)", None),
+        ("kv", "builds", "Web apps for teams that have outgrown spreadsheets", None),
+        ("kv", "also", "Data pipelines, lakehouses and the dashboards on top", None),
         ("blank",),
         ("key", "experience"),
-        ("item", "Data Engineer Intern @ KaarTech", "Databricks, PySpark, Power BI, SAP data"),
-        ("item", "Software Development Engineer Intern @ AIC-CIIC", "ERP, automation, booking systems"),
+        ("item", "Software Development Engineer Intern @ AIC-CIIC", "ERP, booking system, WhatsApp agent"),
+        ("item", "Data Engineer Intern @ KaarTech", "Databricks, PySpark, Power BI"),
         ("blank",),
-        ("kv", "leading", "Chairperson, Open Source Programming Club, VIT Chennai", None),
+        ("kv", "leading", "Chairperson, Open Source Programming Club, VIT", None),
         ("cont", "Best Tech Club 2025-26, 250+ members"),
-        ("kv", "won", "1st place @ HackHub'25 with AutCore, an AI-driven autism screening tool", None),
-        ("kv", "writing", "Notes on data, systems, and why companies make the calls they do (Substack)", None),
+        ("kv", "won", "1st of 500 teams @ HackHub'25 with AutCore, an AI autism screening tool", None),
+        ("kv", "open to", "Freelance app projects and data engineering roles", None),
         ("blank",),
         ("cmd", "echo $WHY"),
         ("why", why),
@@ -233,7 +238,7 @@ def about(theme):
     lines = []
     for r in rows:
         if r[0] == "why":
-            for ln in wrap(r[1], "Serif", 19, 1080):
+            for ln in wrap(r[1], "Sans", 19, 1080):
                 lines.append(("why", ln))
         else:
             lines.append(r)
@@ -268,7 +273,7 @@ def about(theme):
         elif kind == "cont":
             d.add(d.spans(x0 + cw * keyw, y, [("# " + r[1], "Mono", C)], size, cls="rise", extra=style))
         elif kind == "why":
-            d.add(d.text(x0 + 22, y, r[1], "Serif", 19, t["muted"], cls="rise", extra=style))
+            d.add(d.text(x0 + 22, y, r[1], "Sans", 19, t["muted"], cls="rise", extra=style))
         y += lh
     return d
 
@@ -277,16 +282,16 @@ def about(theme):
 def stack(theme):
     t = THEMES[theme]
     lanes = [
-        ("01", "INGEST", "move & schedule data", t["cool"], ["Python", "SQL", "Apache Airflow", "dbt"]),
-        ("02", "PROCESS", "transform at scale", t["accent2"], ["PySpark", "Databricks", "Pandas", "NumPy"]),
-        ("03", "STORE", "tables you can trust", t["gold"], ["Delta Lake", "Unity Catalog", "PostgreSQL", "SQLite"]),
-        ("04", "SERVE", "insight & interfaces", t["ok"], ["Power BI · DAX", "Tableau", "FastAPI", "Django"]),
+        ("01", "INTERFACE", "what people use", t["accent2"], ["React", "Next.js", "TypeScript", "Tailwind CSS"]),
+        ("02", "BACKEND", "APIs and business logic", t["amber"], ["FastAPI", "Django", "Express", "JWT · RBAC"]),
+        ("03", "DATA", "tables you can trust", t["gold"], ["PostgreSQL", "PySpark", "Databricks", "Delta Lake"]),
+        ("04", "INSIGHT", "numbers people act on", t["ok"], ["Power BI · DAX", "Tableau", "Unity Catalog", "Pandas · NumPy"]),
     ]
     bands = [
-        ("APPLIED AI & ML", t["accent2"], ["RAG", "Vector Search", "Databricks Genie", "OpenAI / Gemini APIs",
+        ("APPLIED AI & ML", t["accent2"], ["RAG", "Vector search", "Databricks Genie", "OpenAI / Gemini APIs",
                                           "XGBoost", "Pyomo (LP / IP)", "Feature engineering"]),
-        ("BUILD & SHIP", t["cool"], ["TypeScript", "Java", "C / C++", "React", "Next.js", "Tailwind CSS", "Express",
-                                     "JWT · RBAC", "Docker", "Git", "pytest", "Azure Databricks"]),
+        ("SHIP & OPERATE", t["cool"], ["Python", "SQL", "Java", "C / C++", "Docker", "Git / GitHub", "pytest",
+                                       "Alembic", "Azure Databricks", "SQLite", "Bootstrap 5"]),
     ]
     pad, gap = 36, 40
     lw = (1200 - 2 * pad - 3 * gap) / 4
@@ -307,7 +312,7 @@ def stack(theme):
         band_h = max(band_h, cy + 34 + 22)
     band_top = lane_top + lane_h + 28
     h = band_top + band_h + 34
-    d = Doc(1200, h, theme, "Tech stack, organised as a data platform: ingest, process, store, serve, plus applied AI and application tooling")
+    d = Doc(1200, h, theme, "Tech stack from the interface to the lakehouse: interface, backend, data, insight, plus applied AI and tooling")
     d.add(card_bg(d))
     d.add(texture(d, 150, h - 40, 420, mask_dir="left"))
     for i, (num, lab, sub, col, chips) in enumerate(lanes):
@@ -316,7 +321,7 @@ def stack(theme):
         d.add(f'<rect x="{x + 18:.1f}" y="{lane_top}" width="44" height="3" rx="1.5" fill="{col}"/>')
         d.add(d.spans(x + 18, lane_top + 38, [(num + "  ", "MonoBold", t["faint"]), (lab, "MonoBold", col)], 14,
                       extra='letter-spacing="2"'))
-        d.add(d.text(x + 18, lane_top + 64, sub, "Serif", 17, t["muted"]))
+        d.add(d.text(x + 18, lane_top + 64, sub, "Sans", 16, t["muted"]))
         for j, c in enumerate(chips):
             cy = lane_top + 88 + j * (chip_h + chip_gap)
             d.add(f'<rect x="{x + 16:.1f}" y="{cy}" width="{lw - 32:.1f}" height="{chip_h}" rx="9" fill="{t["raised"]}" stroke="{t["border"]}" stroke-width="1.2"/>')
@@ -341,42 +346,38 @@ def stack(theme):
 
 # ------------------------------------------------------------------ project cards
 PROJECTS = [
-    dict(slug="autcore", num="01", cat="AI & GENAI / COMPUTER VISION", title="AutCore",
-         sub="AI-driven autism screening tool",
-         desc="Oculomotor and facial-behavior analysis, speech disfluency analysis, and a conversational screening assistant.",
-         status=("1st place · HackHub'25", "gold"), chips=["Python", "TensorFlow", "OpenCV", "MediaPipe"], glyph="eye"),
-    dict(slug="abov", num="02", cat="FULL-STACK / PRODUCT", title="Abov",
+    dict(slug="abov", num="01", cat="FULL-STACK / PRODUCT", title="Abov",
          sub="Career & hiring platform",
          desc="Job search, skill-gap planning, and match scoring for employers. Live demo runs on seeded data.",
          status=("live demo", "ok"), chips=["Next.js", "Prisma", "PostgreSQL", "Auth.js"], glyph="match"),
-    dict(slug="women360", num="03", cat="FULL-STACK / HEALTHTECH", title="Women360",
-         sub="Health & wellness SaaS",
-         desc="Unifies menstrual, nutrition, sleep and mental-wellbeing tracking, with a dedicated Senior Mode for older adults.",
-         status=("in development", "cool"), chips=["React", "TypeScript", "Express", "PostgreSQL"], glyph="orbit"),
-    dict(slug="sentinel", num="04", cat="DATA ENGINEERING / DATABRICKS", title="Sentinel",
-         sub="Pipeline observability & auto-remediation",
-         desc="Live Jobs API monitoring, auto-detected incidents, and a human-approved rerun loop. Runs as two Databricks Apps.",
-         status=("live on Databricks", "ok"), chips=["Next.js", "FastAPI", "Databricks SDK", "Delta Lake"], glyph="pulse"),
-    dict(slug="fmcg", num="05", cat="DATA ENGINEERING / ETL", title="FMCG Sales Pipeline",
-         sub="Raw retail exports into a Power BI star schema",
-         desc="Tested PySpark ETL with validation and dimensional modeling, built to run on Windows without Hadoop.",
-         status=("39 tests passing", "ok"), chips=["PySpark", "pytest", "YAML", "Power BI"], glyph="star"),
-    dict(slug="ev", num="06", cat="DATA ENGINEERING / LAKEHOUSE", title="EV Fleet Lakehouse",
-         sub="Medallion architecture for fleet telemetry",
-         desc="Bronze/Silver/Gold pipeline design consolidating vehicle telemetry, charging and maintenance data.",
-         status=("in progress", "cool"), chips=["Databricks", "PySpark", "Delta Lake", "Unity Catalog"], glyph="layers"),
-    dict(slug="erp", num="07", cat="BACKEND / DJANGO", title="Incubation ERP",
+    dict(slug="luma", num="02", cat="FULL-STACK / SAAS", title="Luma",
+         sub="Tasks, habits and goals in one place",
+         desc="Tasks, habits, goals, notes, calendar and focus sessions across web and mobile, with Google Calendar sync.",
+         status=("in development", "cool"), chips=["Next.js", "React Native", "Supabase", "Stripe"], glyph="check"),
+    dict(slug="erp", num="03", cat="BACKEND / DJANGO", title="Incubation ERP",
          sub="System of record for a startup incubator",
          desc="Replaced spreadsheets, email and WhatsApp: 5 roles, 11 Django apps, RBAC across 30+ resource types.",
          status=("shipped internally", "gold"), chips=["Django", "PostgreSQL", "RBAC", "Bootstrap"], glyph="grid"),
-    dict(slug="lastmile", num="08", cat="FULL-STACK / LOGISTICS", title="Last-Mile Tracker",
-         sub="Pricing, routing & delivery tracking",
-         desc="Configurable pricing engine, zone-based routing, agent assignment, and immutable delivery tracking.",
-         status=("completed", "gold"), chips=["React", "Express", "PostgreSQL", "Drizzle"], glyph="route"),
-    dict(slug="worklog", num="09", cat="AI / AUTOMATION", title="Worklog Automation",
-         sub="WhatsApp worklogs into structured task data",
+    dict(slug="whatsapp", num="04", cat="AI / AUTOMATION", title="WhatsApp Automation Agent",
+         sub="Daily WhatsApp updates into tracked tasks",
          desc="LLM extraction with a rule-based fallback, carry-forward backlogs, and daily Excel / PDF reports.",
          status=("shipped internally", "gold"), chips=["FastAPI", "PostgreSQL", "OpenAI / Gemini"], glyph="chat"),
+    dict(slug="sentinel", num="05", cat="DATA ENGINEERING / DATABRICKS", title="Sentinel",
+         sub="Pipeline observability & auto-remediation",
+         desc="Live Jobs API monitoring, auto-detected incidents, and a human-approved rerun loop. Runs as two Databricks Apps.",
+         status=("live on Databricks", "ok"), chips=["Next.js", "FastAPI", "Databricks SDK", "Delta Lake"], glyph="pulse"),
+    dict(slug="fmcg", num="06", cat="DATA ENGINEERING / ETL", title="FMCG Sales Pipeline",
+         sub="Raw retail exports into a Power BI star schema",
+         desc="Tested PySpark ETL with validation and dimensional modeling, built to run on Windows without Hadoop.",
+         status=("39 tests passing", "ok"), chips=["PySpark", "pytest", "YAML", "Power BI"], glyph="star"),
+    dict(slug="autcore", num="07", cat="AI & GENAI / COMPUTER VISION", title="AutCore",
+         sub="AI-driven autism screening tool",
+         desc="Oculomotor and facial-behavior analysis, speech disfluency analysis, and a conversational screening assistant.",
+         status=("1st of 500 · HackHub'25", "gold"), chips=["Python", "TensorFlow", "OpenCV", "MediaPipe"], glyph="eye"),
+    dict(slug="ev", num="08", cat="DATA ENGINEERING / LAKEHOUSE", title="EV Fleet Lakehouse",
+         sub="Medallion architecture for fleet telemetry",
+         desc="Bronze/Silver/Gold pipeline design consolidating vehicle telemetry, charging and maintenance data.",
+         status=("in progress", "cool"), chips=["Databricks", "PySpark", "Delta Lake", "Unity Catalog"], glyph="layers"),
 ]
 
 
@@ -422,6 +423,19 @@ def glyph(d, kind, gx, gy):
                     f'fill="{t["raised"]}" stroke="{a}" stroke-width="2"/>')
         out += f'<path d="M{gx + 70},{gy + 26} h7 m-4,-4 l4,4 l-4,4" fill="none" stroke="{a}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
         return out
+    if kind == "check":
+        out = ""
+        for i, w in enumerate([78, 60, 70]):
+            yy = gy + 8 + i * 24
+            done = i < 2
+            out += (f'<rect{' class="pulse"' if not done else ""} x="{gx + 8}" y="{yy}" width="16" height="16" rx="4" '
+                    f'fill="{t["raised"]}" stroke="{a if not done else s}" stroke-width="2"/>')
+            if done:
+                out += (f'<path d="M{gx + 11},{yy + 8} l4,4 l7,-8" fill="none" stroke="{a}" stroke-width="2.4" '
+                        f'stroke-linecap="round" stroke-linejoin="round"/>')
+            out += (f'<line x1="{gx + 34}" y1="{yy + 8}" x2="{gx + 34 + w}" y2="{yy + 8}" stroke="{s}" stroke-width="2.2" '
+                    f'stroke-linecap="round" opacity="{0.5 if done else 1}"/>')
+        return out
     if kind == "match":
         return (f'<circle cx="{gx + 44}" cy="{gy + 34}" r="28" fill="none" stroke="{s}" stroke-width="2.2"/>'
                 f'<circle cx="{gx + 80}" cy="{gy + 34}" r="28" fill="none" stroke="{s}" stroke-width="2.2"/>'
@@ -458,7 +472,10 @@ def project_card(theme, p):
     x = 30
     d.add(d.spans(x, 46, [(p["num"] + "  ", "MonoBold", t["accent2"]), (p["cat"], "Mono", t["faint"])], 13,
                   extra='letter-spacing="1.4"'))
-    d.add(d.text(x - 1, 104, p["title"], "SansBold", 31, t["ink"], extra='letter-spacing="-0.4"'))
+    size = 31
+    while size > 22 and width(p["title"], "SansBold", size) > 372:
+        size -= 1
+    d.add(d.text(x - 1, 104, p["title"], "SansBold", size, t["ink"], extra='letter-spacing="-0.4"'))
     d.add(d.text(x, 134, p["sub"], "SansMed", 16, t["accent2"]))
     for i, ln in enumerate(wrap(p["desc"], "Sans", 15, 540)[:3]):
         d.add(d.text(x, 170 + i * 23, ln, "Sans", 15, t["muted"]))
@@ -475,17 +492,18 @@ def project_card(theme, p):
         d.add(s)
         cx += w + 8
     d.add(f'<circle cx="554" cy="249" r="17" fill="{t["accent"]}"/>'
-          f'<path d="M548,255 L560,243 M551,243 H560 V252" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')
+          f'<path d="M548,255 L560,243 M551,243 H560 V252" fill="none" stroke="#16130f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')
     return d
 
 
 # ------------------------------------------------------------------ footer
 def footer(theme):
-    d = Doc(1200, 210, theme, "Let's talk data. uthrahrk@gmail.com")
+    d = Doc(1200, 210, theme, "Have something to build? Let's talk. uthrahrk@gmail.com")
     t = d.t
     d.add(card_bg(d))
     d.add(texture(d, 600, 250, 520, mask_dir="right"))
-    d.add(d.text(600, 92, "Let's talk data.", "Serif", 44, t["ink"], anchor="middle"))
+    d.add(d.spans(600 - width("Have something to build? Let's talk.", "SansBold", 40) / 2, 92,
+                  [("Have something to build? ", "SansBold", t["ink"]), ("Let's talk.", "SansBold", t["accent2"])], 40))
     d.add(d.spans(600 - width("uthrahrk@gmail.com  /  linkedin.com/in/uthrah-rk  /  uthrahrk.vercel.app", "Mono", 16) / 2, 132,
                   [("uthrahrk@gmail.com", "Mono", t["accent2"]), ("  /  linkedin.com/in/uthrah-rk  /  uthrahrk.vercel.app", "Mono", t["muted"])], 16))
     y = 172
@@ -498,7 +516,7 @@ def footer(theme):
 
 HEADERS = [
     ("about", "01", "About me", "cat about.yaml"),
-    ("stack", "02", "The stack", "a lakehouse, end to end"),
+    ("stack", "02", "The stack", "from the interface to the lakehouse"),
     ("work", "03", "Featured work", "things I've shipped"),
     ("activity", "04", "Activity", "git log --graph"),
 ]
@@ -514,3 +532,6 @@ if __name__ == "__main__":
             sizes[os.path.basename(path)] = os.path.getsize(path)
     for k, v in sorted(sizes.items()):
         print(f"{v / 1024:6.1f} KB  {k}")
+    with open(os.path.join(HERE, "stats-fonts.json"), "w", encoding="utf-8") as f:
+        json.dump(stats_bundle(), f)
+    print("stats-fonts.json updated")
