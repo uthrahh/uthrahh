@@ -283,9 +283,9 @@ export function Story() {
           <SplitLine className="story__l2 absolute inset-x-0 top-0">
             One <span className="text-[#ff6a13]">coin.</span>
           </SplitLine>
-          <SplitLine className="story__l3 absolute inset-x-0 top-0">Most engineers call a side.</SplitLine>
+          <SplitLine className="story__l3 absolute inset-x-0 top-0">I enjoy working on both sides.</SplitLine>
           <SplitLine className="story__l4 absolute inset-x-0 top-0">
-            This one lands on <span className="text-[#ff6a13]">both.</span>
+            Apps, and the data <span className="text-[#ff6a13]">behind them.</span>
           </SplitLine>
         </div>
 
