@@ -55,17 +55,10 @@ const SIDE_BUTTONS = [
   { mode: "all", label: "All" },
 ] as const;
 
-const HINT: Record<Mode, string> = {
-  data: "Lamps on over the data and AI tools.",
-  sde: "Lamps on over the software development tools.",
-  all: "Every lamp is on.",
-};
-
 function SideFilter({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void }) {
   return (
     <div role="group" aria-label="Choose which lamps are on">
-      <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#f4f1ea]">Lights on</p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2">
         {SIDE_BUTTONS.map((b) => (
           <button
             key={b.mode}
@@ -83,9 +76,6 @@ function SideFilter({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => voi
           </button>
         ))}
       </div>
-      <p className="mt-3 text-[12px] leading-snug text-[#8d96a6]" aria-live="polite">
-        {HINT[mode]}
-      </p>
     </div>
   );
 }
@@ -145,26 +135,14 @@ export function SkillsLamp() {
   return (
     <section id="skills" className="night skills-room relative overflow-hidden bg-paper py-24 sm:py-32">
       <div className="px-[var(--gut)]">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="flex items-center gap-4 font-mono text-[12px] font-semibold uppercase tracking-[0.24em] text-[#ffb547]">
-              <span>03</span>
-              <span className="h-px w-8 bg-[#ff6a13]" />
-              <span className="text-[#f4f1ea]">Toolkit</span>
-            </p>
-            <h2 className="mt-5 text-[clamp(2.2rem,5vw,3.6rem)] font-black uppercase leading-[0.95] tracking-tight text-[#f4f1ea]">
-              Nine skill sets,
-              <br />
-              <span className="text-[#ff6a13]">each under its own lamp.</span>
-            </h2>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#bdb8ab]">
-              Pick a side to light just those tools. Hover a skill to see the projects it went into.
-            </p>
-          </div>
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="text-[clamp(2.4rem,6vw,4.6rem)] font-black uppercase leading-none tracking-tight text-[#f4f1ea]">
+            Skills
+          </h2>
           <SideFilter mode={mode} onChange={setMode} />
         </div>
 
-        <ul ref={grid} className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul ref={grid} className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {groups.map((g, i) => {
             const lit = g.skills.some((s) => inSpotlight(mode, sideOf(g.category, s)));
             return (

@@ -16,11 +16,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const CHAPTERS = [
   { id: "home", n: "01", label: "The story" },
-  { id: "projects", n: "02", label: "The project book" },
-  { id: "skills", n: "03", label: "The toolkit" },
-  { id: "under-the-hood", n: "04", label: "Under the hood" },
-  { id: "missions", n: "05", label: "Work with me" },
-  { id: "contact", n: "06", label: "Contact" },
+  { id: "under-the-hood", n: "02", label: "About me" },
+  { id: "missions", n: "03", label: "Work with me" },
+  { id: "skills", n: "04", label: "Skills" },
+  { id: "projects", n: "05", label: "Projects" },
+  { id: "experience", n: "06", label: "Experience" },
+  { id: "contact", n: "07", label: "Contact" },
 ] as const;
 
 function useChapter(ready: boolean) {
@@ -119,9 +120,9 @@ export function StoryChrome() {
           <ul className="hidden items-center md:flex">
             {[
               { id: "home", label: "Index", idx: 0 },
-              { id: "projects", label: "Work", idx: 1 },
-              { id: "missions", label: "Hire me", idx: 4 },
-              { id: "contact", label: "Contact", idx: 5 },
+              { id: "missions", label: "Hire me", idx: 2 },
+              { id: "projects", label: "Work", idx: 4 },
+              { id: "contact", label: "Contact", idx: 6 },
             ].map((l) => (
               <li key={l.id}>
                 <button

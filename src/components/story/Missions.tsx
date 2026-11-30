@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { Container } from "@/components/Container";
 import { Mask } from "@/components/ui";
 import { SkillChip } from "@/components/SkillChip";
@@ -10,8 +10,18 @@ import { ArrowUpRight, FileIcon } from "@/components/icons";
 import { getProject } from "@/lib/data/projects";
 import { site } from "@/lib/data/site";
 import { shortTitle } from "@/lib/projectOrder";
+import { scrollToId } from "@/lib/scroll";
+import { Brief } from "./Brief";
 
 type Audience = "hire" | "build";
+
+// Which "What should I build?" option each service card pre-picks in the brief.
+const SERVICE_WHAT: Record<string, string> = {
+  pipelines: "Data pipeline / ETL",
+  bi: "Dashboard / BI report",
+  apps: "Web app or portal",
+  automation: "Automation / integration",
+};
 
 const SERVICES = [
   {
@@ -76,39 +86,24 @@ const HIRE_PROOF = [
 ];
 
 const STEPS = [
-  { n: "1", title: "Send a short brief", text: "What you need and roughly when. A few lines is enough." },
+  { n: "1", title: "Send a brief", text: "A few taps below: what you need, when, and a rough budget." },
   { n: "2", title: "Get a scoped plan", text: "I reply with questions, what I'd build, and an estimate." },
   { n: "3", title: "Built in small steps", text: "Tested pieces, handed over with the code and docs." },
 ];
-
-const NEEDS = [...SERVICES.map((s) => s.title), "A full-time role", "Something else"];
-const WHEN = ["As soon as possible", "Within a month", "In 2 to 3 months", "Just exploring"];
-
-function mail(subject: string, body: string) {
-  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
 
 export function Missions() {
   const [audience, setAudience] = useState<Audience>("build");
   const openProject = useProjectModal();
   const openResume = useResumeModal();
 
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const need = String(f.get("need") || "");
-    const lines = [
-      `Hi Pavithra,`,
-      ``,
-      `I'm ${f.get("name") || "(your name)"} and I'd like to talk about: ${need}.`,
-      `Timeline: ${f.get("when")}`,
-      f.get("budget") ? `Budget: ${f.get("budget")}` : "",
-      ``,
-      `More detail:`,
-      String(f.get("details") || ""),
-    ].filter((l, i, a) => l !== "" || a[i - 1] !== "");
-    window.location.href = mail(`Proposal request: ${need}`, lines.join("\n"));
-  }
+  const [preset, setPreset] = useState<string | undefined>();
+
+  const toBrief = (kind: Audience, what?: string) => {
+    setAudience(kind);
+    if (what) setPreset(what);
+    // let the form re-render for the new kind before scrolling to it
+    window.setTimeout(() => scrollToId("brief", 96), 60);
+  };
 
   const tab = (active: boolean) =>
     `flex-1 rounded-2xl border-2 px-5 py-4 text-left transition-colors ${
@@ -129,7 +124,7 @@ export function Missions() {
           Full-time roles from 2027
         </p>
         <p className="flex items-center gap-4 font-mono text-[12px] font-semibold uppercase tracking-[0.24em] text-amber" data-reveal="">
-          <span>05</span>
+          <span>03</span>
           <span className="h-px w-10 bg-accent" />
           <span className="text-ink">Work with me</span>
         </p>
@@ -140,8 +135,8 @@ export function Missions() {
           </Mask>
         </h2>
         <p data-reveal="" className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-ink-muted">
-          Hiring a data engineer, or need something built? Pick the one that fits. Every button opens an email that is
-          already written, so a proposal is one click away.
+          Need something built, or hiring? Pick what fits, answer a few quick questions, and the brief lands straight in
+          my inbox.
         </p>
 
         <div role="tablist" aria-label="What brings you here" className="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal="">
@@ -206,16 +201,15 @@ export function Missions() {
                   })}
                 </ul>
 
-                <a
-                  href={mail(
-                    `Proposal request: ${s.title}`,
-                    `Hi Pavithra,\n\nI'd like a proposal for: ${s.title}.\n\nWhat I need:\n\nWhen I need it by:\n\nBudget (optional):\n`
-                  )}
+                <button
+                  type="button"
+                  onClick={() => toBrief("build", SERVICE_WHAT[s.id])}
+                  data-cursor="Brief"
                   className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-7 text-sm font-black uppercase tracking-wider text-accent-ink transition-transform hover:-translate-y-0.5"
                 >
                   Get a proposal
                   <ArrowUpRight size={15} />
-                </a>
+                </button>
               </article>
             ))}
           </div>
@@ -245,15 +239,13 @@ export function Missions() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={mail(
-                  "Role: Data Engineer",
-                  "Hi Pavithra,\n\nWe're hiring for: \nCompany / team: \nLocation / remote: \n\nI'd like to talk about it.\n"
-                )}
+              <button
+                type="button"
+                onClick={() => toBrief("hire")}
                 className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-7 text-sm font-black uppercase tracking-wider text-accent-ink transition-transform hover:-translate-y-0.5"
               >
-                Email about a role <ArrowUpRight size={15} />
-              </a>
+                Tell me about the role <ArrowUpRight size={15} />
+              </button>
               {site.resumeAvailable ? (
                 <button
                   type="button"
@@ -277,50 +269,7 @@ export function Missions() {
           ))}
         </div>
 
-        <form onSubmit={submit} className="mt-14 rounded-3xl border-2 border-accent/60 bg-paper-raised p-6 sm:p-9" data-reveal="">
-          <h3 className="text-[clamp(1.5rem,3vw,2.2rem)] font-black uppercase leading-none tracking-tight text-ink">
-            Or write a quick brief
-          </h3>
-          <p className="mt-3 max-w-xl text-[0.97rem] text-ink-muted">
-            Fill this in and your email app opens with everything written. Nothing is stored on this site.
-          </p>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <label className="block text-sm font-semibold text-ink">
-              Your name
-              <input name="name" autoComplete="name" className="mt-1.5 h-12 w-full rounded-xl border-2 border-border-strong bg-paper px-4 text-ink focus-visible:border-accent" />
-            </label>
-            <label className="block text-sm font-semibold text-ink">
-              What do you need?
-              <select name="need" defaultValue={NEEDS[0]} className="mt-1.5 h-12 w-full rounded-xl border-2 border-border-strong bg-paper px-3 text-ink focus-visible:border-accent">
-                {NEEDS.map((n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-            <label className="block text-sm font-semibold text-ink">
-              When?
-              <select name="when" defaultValue={WHEN[1]} className="mt-1.5 h-12 w-full rounded-xl border-2 border-border-strong bg-paper px-3 text-ink focus-visible:border-accent">
-                {WHEN.map((n) => (
-                  <option key={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-            <label className="block text-sm font-semibold text-ink">
-              Budget (optional)
-              <input name="budget" className="mt-1.5 h-12 w-full rounded-xl border-2 border-border-strong bg-paper px-4 text-ink focus-visible:border-accent" />
-            </label>
-            <label className="block text-sm font-semibold text-ink md:col-span-2">
-              Tell me a bit more
-              <textarea name="details" rows={4} className="mt-1.5 w-full rounded-xl border-2 border-border-strong bg-paper px-4 py-3 text-ink focus-visible:border-accent" />
-            </label>
-          </div>
-          <button
-            type="submit"
-            className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-8 text-sm font-black uppercase tracking-wider text-accent-ink transition-transform hover:-translate-y-0.5"
-          >
-            Open my email <ArrowUpRight size={15} />
-          </button>
-        </form>
+        <Brief kind={audience} onKind={setAudience} preset={preset} />
       </Container>
     </section>
   );

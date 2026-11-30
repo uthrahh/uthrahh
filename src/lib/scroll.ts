@@ -4,15 +4,15 @@ import { ScrollSmoother } from "gsap/ScrollSmoother";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
-/** Jump to a section by id, through the smoother when it is running. */
-export function scrollToId(id: string) {
+/** Jump to a section by id, through the smoother when it is running. `offset` leaves room above it (px). */
+export function scrollToId(id: string, offset = 0) {
   const el = document.getElementById(id);
   if (!el) return;
   const smoother = ScrollSmoother.get();
   if (smoother) {
-    smoother.scrollTo(el, true, "top top");
+    smoother.scrollTo(el, true, `top ${offset}px`);
   } else {
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
   }
 }
 

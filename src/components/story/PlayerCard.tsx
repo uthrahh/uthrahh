@@ -101,9 +101,9 @@ export function PlayerCard() {
     <section id="under-the-hood" className="relative bg-paper py-24 sm:py-32">
       <Container>
         <p className="flex items-center gap-4 font-mono text-[12px] font-semibold uppercase tracking-[0.24em] text-accent-strong" data-reveal="">
-          <span>04</span>
+          <span>02</span>
           <span className="h-px w-10 bg-accent" />
-          <span className="text-ink">Under the hood</span>
+          <span className="text-ink">About me</span>
         </p>
         <h2 data-mask="" className="mt-5 max-w-3xl text-[clamp(2.2rem,6vw,4.6rem)] font-black uppercase leading-[0.95] tracking-tight text-ink">
           <Mask>Who&apos;s behind</Mask>
@@ -150,12 +150,12 @@ export function PlayerCard() {
           <div className="min-w-0">
             <div className="space-y-5 text-[clamp(1rem,0.4vw+0.9rem,1.2rem)] leading-relaxed text-ink-muted" data-reveal="">
               <p>
-                <span className="font-semibold text-ink">Freelance application developer.</span> I build web apps that replace
-                the spreadsheet, WhatsApp group or manual step a team has outgrown. At AIC-CIIC that meant an ERP that became
-                the incubation centre&apos;s system of record, a booking system for labs and halls used by 140+ startups, and a
-                WhatsApp agent that turns daily updates into tracked tasks. I take a project from requirements to deployment
-                myself, in Django, FastAPI, Next.js or React on PostgreSQL, and hand over code that is tested and easy for the
-                next developer to pick up. Alongside client work I build my own products, like Luma and Abov.
+                <span className="font-semibold text-ink">Freelance application developer.</span> I build full-stack web apps
+                end to end: the database, the API and the interface, deployed and handed over. That covers portals and internal
+                tools with logins and roles, booking and scheduling systems, dashboards, and automations that take repetitive
+                work off a team, with AI where it genuinely helps. I work in Next.js, React, Django, FastAPI and PostgreSQL,
+                test as I go, and leave code the next developer can pick up. At AIC-CIIC I built the ERP that became the
+                incubation centre&apos;s system of record and a booking system used by 140+ startups.
               </p>
               <p>
                 <span className="font-semibold text-ink">Data engineer.</span> I&apos;m good at the unglamorous middle of

@@ -10,24 +10,22 @@ import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { EducationSection } from "@/components/sections/EducationSection";
 import { InterestsSection } from "@/components/sections/InterestsSection";
 
-// One scroll, six chapters: the story, the project book, the skills lamp,
-// under the hood (about, experience, education), work with me, contact.
+// Hero, about me, work with me, skills, the project book, experience,
+// education, the personal side, then contact.
 export default function Home() {
   return (
     <>
       <Story />
-      <Book />
-      <SkillsLamp />
-      <Marquee words={["Data", "Apps", "Pipelines", "Products"]} />
-      <div id="chapter-about">
-        <Manifesto />
-        <PlayerCard />
-        <ExperienceSection />
-        <EducationSection />
-        <InterestsSection />
-      </div>
-      <Marquee words={["Hire me", "Build with me", "Ship it"]} tone="night" reverse />
+      <PlayerCard />
       <Missions />
+      <Marquee words={["Data", "Apps", "Pipelines", "Products"]} />
+      <SkillsLamp />
+      <Book />
+      <ExperienceSection />
+      <EducationSection />
+      <Manifesto />
+      <InterestsSection />
+      <Marquee words={["Let's build", "Data", "Apps", "Ship it"]} tone="night" reverse />
       <Finale />
     </>
   );

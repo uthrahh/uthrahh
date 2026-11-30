@@ -390,7 +390,7 @@ export function Book() {
       <div className="book-pinned relative h-screen w-full overflow-hidden">
         <div className="absolute left-[var(--gut)] top-[96px] z-10 max-w-2xl">
           <p className="flex items-center gap-4 font-mono text-[12px] font-semibold uppercase tracking-[0.24em] text-[#c2450a]">
-            <span>02</span>
+            <span>05</span>
             <span className="h-px w-8 bg-[#ff6a13]" />
             <span className="text-[#16130f]">The project book</span>
           </p>
@@ -475,7 +475,7 @@ export function Book() {
       {/* Mobile / reduced motion: the same projects as a swipeable row of posters */}
       <div className="book-static px-[var(--gut)] py-16">
         <p className="flex items-center gap-4 font-mono text-[12px] font-semibold uppercase tracking-[0.24em] text-accent-strong">
-          <span>02</span>
+          <span>05</span>
           <span className="h-px w-8 bg-accent" />
           <span className="text-ink">The project book</span>
         </p>
