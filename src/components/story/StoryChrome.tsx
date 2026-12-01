@@ -35,8 +35,11 @@ function useChapter(ready: boolean) {
     const anchors = els.map((el) => el?.closest(".pin-spacer") ?? el);
 
     const update = () => {
+      // Section positions are read from the (possibly still easing) smoothed
+      // view, so add the smoothed offset back; compare them against where the
+      // page is heading (window.scrollY), not where the easing has got to.
       const y = getScrollY();
-      const line = y + window.innerHeight * 0.6;
+      const line = window.scrollY + window.innerHeight * 0.6;
       let current = 0;
       anchors.forEach((a, i) => {
         if (!a) return;
@@ -49,10 +52,13 @@ function useChapter(ready: boolean) {
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     ScrollTrigger.addEventListener("refresh", update);
+    // Smooth jumps (chapter dots, nav) finish after the last scroll event.
+    ScrollTrigger.addEventListener("scrollEnd", update);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       ScrollTrigger.removeEventListener("refresh", update);
+      ScrollTrigger.removeEventListener("scrollEnd", update);
     };
   }, [ready]);
 

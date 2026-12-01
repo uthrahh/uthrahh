@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Container } from "@/components/Container";
 import { Mask } from "@/components/ui";
 import { SkillChip } from "@/components/SkillChip";
@@ -92,11 +93,33 @@ const STEPS = [
 ];
 
 export function Missions() {
-  const [audience, setAudience] = useState<Audience>("build");
+  const [audience, setAudience] = useState<Audience | null>(null);
   const openProject = useProjectModal();
   const openResume = useResumeModal();
 
   const [preset, setPreset] = useState<string | undefined>();
+  const root = useRef<HTMLElement>(null);
+
+  // This section grows and shrinks as choices open and close. The pinned book
+  // further down measures its scroll positions once, so re-measure whenever
+  // this section's height changes.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    let last = el.offsetHeight;
+    let timer = 0;
+    const ro = new ResizeObserver(() => {
+      if (el.offsetHeight === last) return;
+      last = el.offsetHeight;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    });
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   const toBrief = (kind: Audience, what?: string) => {
     setAudience(kind);
@@ -106,12 +129,24 @@ export function Missions() {
   };
 
   const tab = (active: boolean) =>
-    `flex-1 rounded-2xl border-2 px-5 py-4 text-left transition-colors ${
+    `flex flex-1 items-center justify-between gap-4 rounded-2xl border-2 px-5 py-4 text-left transition-colors ${
       active ? "border-accent bg-accent text-accent-ink" : "border-border-strong text-ink hover:border-accent"
     }`;
+  // Each choice opens its own details; picking the open one again folds it away.
+  const choose = (k: Audience) => setAudience((cur) => (cur === k ? null : k));
+  const sign = (open: boolean) => (
+    <span
+      aria-hidden="true"
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-current text-xl font-bold leading-none transition-transform duration-300 ${
+        open ? "rotate-45" : ""
+      }`}
+    >
+      +
+    </span>
+  );
 
   return (
-    <section id="missions" className="night relative bg-paper py-24 sm:py-32">
+    <section id="missions" ref={root} className="night relative bg-paper py-24 sm:py-32">
       <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
       <Container className="relative">
         <p
@@ -134,23 +169,38 @@ export function Missions() {
             <span className="text-accent">need?</span>
           </Mask>
         </h2>
-        <p data-reveal="" className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-ink-muted">
-          Need something built, or hiring? Pick what fits, answer a few quick questions, and the brief lands straight in
-          my inbox.
-        </p>
 
-        <div role="tablist" aria-label="What brings you here" className="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal="">
-          <button type="button" role="tab" aria-selected={audience === "build"} onClick={() => setAudience("build")} className={tab(audience === "build")}>
-            <span className="block text-[1.25rem] font-black uppercase tracking-tight">I need something built</span>
-            <span className="mt-1 block text-sm opacity-80">Freelance projects: data, dashboards, apps, automation</span>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal="">
+          <button
+            type="button"
+            aria-expanded={audience === "build"}
+            aria-controls="mission-details"
+            onClick={() => choose("build")}
+            className={tab(audience === "build")}
+          >
+            <span>
+              <span className="block text-[1.25rem] font-black uppercase tracking-tight">I need something built</span>
+              <span className="mt-1 block text-sm opacity-80">Apps, dashboards, pipelines, automation</span>
+            </span>
+            {sign(audience === "build")}
           </button>
-          <button type="button" role="tab" aria-selected={audience === "hire"} onClick={() => setAudience("hire")} className={tab(audience === "hire")}>
-            <span className="block text-[1.25rem] font-black uppercase tracking-tight">I&apos;m hiring</span>
-            <span className="mt-1 block text-sm opacity-80">Full-time data engineer from 2027</span>
+          <button
+            type="button"
+            aria-expanded={audience === "hire"}
+            aria-controls="mission-details"
+            onClick={() => choose("hire")}
+            className={tab(audience === "hire")}
+          >
+            <span>
+              <span className="block text-[1.25rem] font-black uppercase tracking-tight">I&apos;m hiring</span>
+              <span className="mt-1 block text-sm opacity-80">Roles and internships</span>
+            </span>
+            {sign(audience === "hire")}
           </button>
         </div>
 
-        {audience === "build" ? (
+        <div id="mission-details">
+        {audience === null ? null : audience === "build" ? (
           <div key="build" className="mission-panel mt-8 grid gap-5 md:grid-cols-2">
             {SERVICES.map((s) => (
               <article key={s.id} className="flex flex-col rounded-3xl border-2 border-border-strong bg-paper-raised p-6 sm:p-7">
@@ -259,7 +309,9 @@ export function Missions() {
           </div>
         )}
 
-        <div className="mt-14 grid gap-4 md:grid-cols-3" data-reveal="">
+        {audience ? (
+          <>
+        <div className="mission-panel mt-14 grid gap-4 md:grid-cols-3">
           {STEPS.map((s) => (
             <div key={s.n} className="rounded-2xl border border-border-strong p-5">
               <span className="font-mono text-[12px] font-bold text-amber">STEP {s.n}</span>
@@ -270,6 +322,9 @@ export function Missions() {
         </div>
 
         <Brief kind={audience} onKind={setAudience} preset={preset} />
+          </>
+        ) : null}
+        </div>
       </Container>
     </section>
   );
