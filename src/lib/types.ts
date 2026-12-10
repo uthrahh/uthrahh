@@ -112,6 +112,8 @@ export type ActivityEntry = {
   start: string;
   end: string;
   detail?: string[];
+  /** Optional outbound links shown under the entry, e.g. a fundraiser page. */
+  links?: { label: string; href: string }[];
   /** Optional single photo shown alongside this entry (e.g. a volunteering
    * activity photo). Renders a placeholder until `src` is set. */
   photo?: MediaAsset;

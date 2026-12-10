@@ -92,11 +92,12 @@ export const communitySocial: ActivityEntry[] = [
   {
     org: "U&I Trust",
     orgUrl: "https://uandi.org.in/",
-    role: "Student Mentor Volunteer",
+    role: "Student Mentor & Fundraiser",
     start: "July 2026",
     end: "Present",
     detail: [
-      "Provide weekly academic tutoring and mentorship to a group of primary school students, supporting their educational progress and personal development.",
+      "Mentor a group of primary school students every week, helping with schoolwork, confidence and the habits that keep them in school.",
+      "Part of U&I's crowdfunding drive: I pitched the programme to several companies for CSR funding and run my own fundraiser, raising donations that go straight into the children's education.",
     ],
     photo: {
       kind: "event",

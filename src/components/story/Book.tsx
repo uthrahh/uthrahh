@@ -392,13 +392,13 @@ export function Book() {
           <p className="flex items-center gap-4 font-mono text-[12px] font-semibold uppercase tracking-[0.24em] text-[#c2450a]">
             <span>05</span>
             <span className="h-px w-8 bg-[#ff6a13]" />
-            <span className="text-[#16130f]">The project book</span>
+            <span className="text-[#16130f]">Projects</span>
           </p>
           <h2 className="mt-2 text-[clamp(1.5rem,2.8vw,2.5rem)] font-black uppercase leading-none tracking-tight text-[#16130f]">
-            Every project gets <span className="text-[#ff6a13]">a page.</span>
+            What I&apos;ve <span className="text-[#ff6a13]">built.</span>
           </h2>
           <p className="mt-2 text-[14px] text-[#4a443c]">
-            {N} case studies, one spread each. Scroll to turn the page.
+            {N} projects, from client apps to data platforms.
           </p>
         </div>
 
@@ -477,12 +477,12 @@ export function Book() {
         <p className="flex items-center gap-4 font-mono text-[12px] font-semibold uppercase tracking-[0.24em] text-accent-strong">
           <span>05</span>
           <span className="h-px w-8 bg-accent" />
-          <span className="text-ink">The project book</span>
+          <span className="text-ink">Projects</span>
         </p>
         <h2 className="mt-3 text-[clamp(1.9rem,8vw,2.8rem)] font-black uppercase leading-[0.95] tracking-tight text-ink">
-          Every project gets <span className="text-accent-strong">a page.</span>
+          What I&apos;ve <span className="text-accent-strong">built.</span>
         </h2>
-        <p className="mt-3 text-ink-muted">{N} case studies. Swipe through them.</p>
+        <p className="mt-3 text-ink-muted">{N} projects, from client apps to data platforms.</p>
         <div className="-mx-[var(--gut)] mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gut)] pb-4">
           {list.map((p, j) => (
             <div key={p.slug} className="w-[78vw] max-w-sm shrink-0 snap-center">

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "@/components/icons";
 import { Container } from "@/components/Container";
 import { Section, SectionHeading } from "@/components/ui";
 import { ExperienceEntry } from "@/components/ExperienceEntry";
@@ -54,8 +55,23 @@ export function ExperienceSection() {
                     <p className="mt-1 font-mono text-[11.5px] uppercase tracking-wider text-ink-faint">
                       Volunteer · {item.start} – {item.end}
                     </p>
-                    {item.detail?.length ? (
-                      <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-muted">{item.detail[0]}</p>
+                    {item.detail?.map((d) => (
+                      <p key={d} className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-muted">{d}</p>
+                    ))}
+                    {item.links?.length ? (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {item.links.map((l) => (
+                          <a
+                            key={l.href}
+                            href={l.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-[13px] font-bold text-paper transition-colors hover:bg-accent-strong"
+                          >
+                            {l.label} <ArrowUpRight size={14} />
+                          </a>
+                        ))}
+                      </div>
                     ) : null}
                   </div>
                   {item.photo ? (
