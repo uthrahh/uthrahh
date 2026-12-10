@@ -167,7 +167,7 @@ export function PlayerCard() {
           <div className="min-w-0">
             <div className="space-y-5 text-[clamp(1rem,0.4vw+0.9rem,1.2rem)] leading-relaxed text-ink-muted" data-reveal="">
               <p className="text-ink">
-                Hi, I&apos;m Pavithra, a final-year computer science student at VIT Chennai. I work on both sides of a
+                Hi, I&apos;m Uthrah, a final-year computer science student at VIT Chennai. I work on both sides of a
                 product: the app people use and the data behind it.
               </p>
               <p>
@@ -188,8 +188,8 @@ export function PlayerCard() {
                 Sentinel, a tool that watches Databricks jobs and helps fix them when they fail.
               </p>
               <p>
-                <span className="font-semibold text-ink">How I work.</span> I use AI every day, and I review everything it
-                touches before it ships. I keep clients in the loop the way years of sponsor outreach taught me to: a clear
+                <span className="font-semibold text-ink">How I work.</span> I move quickly with modern tools, AI included, but
+                nothing ships until I&apos;ve reviewed and tested it myself. I keep clients in the loop the way years of sponsor outreach taught me to: a clear
                 ask, a steady follow-up, no surprises. Outside client work I chair the Open Source Programming Club (250+
                 members), and my team placed 1st of 500 at HackHub&apos;25.
               </p>
