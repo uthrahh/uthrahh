@@ -350,31 +350,39 @@ PROJECTS = [
          sub="Career & hiring platform",
          desc="Job search, skill-gap planning, and match scoring for employers. Live demo runs on seeded data.",
          status=("live demo", "ok"), chips=["Next.js", "Prisma", "PostgreSQL", "Auth.js"], glyph="match"),
-    dict(slug="luma", num="02", cat="FULL-STACK / SAAS", title="Luma",
-         sub="Tasks, habits and goals in one place",
-         desc="Tasks, habits, goals, notes, calendar and focus sessions across web and mobile, with Google Calendar sync.",
-         status=("in development", "cool"), chips=["Next.js", "React Native", "Supabase", "Stripe"], glyph="check"),
+    dict(slug="women360", num="02", cat="FULL-STACK / HEALTH", title="Women360",
+         sub="Preventive health and wellness, in one place",
+         desc="Cycle, nutrition, sleep, activity and mental-wellbeing tracking on one timeline, with a Senior Mode for older adults.",
+         status=("in testing", "cool"), chips=["React", "TypeScript", "Express", "PostgreSQL"], glyph="orbit"),
     dict(slug="erp", num="03", cat="BACKEND / DJANGO", title="Incubation ERP",
          sub="System of record for a startup incubator",
          desc="Replaced spreadsheets, email and WhatsApp: 5 roles, 11 Django apps, RBAC across 30+ resource types.",
          status=("shipped internally", "gold"), chips=["Django", "PostgreSQL", "RBAC", "Bootstrap"], glyph="grid"),
-    dict(slug="whatsapp", num="04", cat="AI / AUTOMATION", title="WhatsApp Automation Agent",
-         sub="Daily WhatsApp updates into tracked tasks",
-         desc="LLM extraction with a rule-based fallback, carry-forward backlogs, and daily Excel / PDF reports.",
-         status=("shipped internally", "gold"), chips=["FastAPI", "PostgreSQL", "OpenAI / Gemini"], glyph="chat"),
-    dict(slug="sentinel", num="05", cat="DATA ENGINEERING / DATABRICKS", title="Sentinel",
+    dict(slug="sentinel", num="04", cat="DATA ENGINEERING / DATABRICKS", title="Sentinel",
          sub="Pipeline observability & auto-remediation",
          desc="Live Jobs API monitoring, auto-detected incidents, and a human-approved rerun loop. Runs as two Databricks Apps.",
          status=("live on Databricks", "ok"), chips=["Next.js", "FastAPI", "Databricks SDK", "Delta Lake"], glyph="pulse"),
+    dict(slug="autcore", num="05", cat="AI & GENAI / COMPUTER VISION", title="AutCore",
+         sub="AI-driven autism screening tool",
+         desc="Oculomotor and facial-behavior analysis, speech disfluency analysis, and a conversational screening assistant.",
+         status=("1st of 500 · HackHub'25", "gold"), chips=["Python", "TensorFlow", "OpenCV", "MediaPipe"], glyph="eye"),
     dict(slug="fmcg", num="06", cat="DATA ENGINEERING / ETL", title="FMCG Sales Pipeline",
          sub="Raw retail exports into a Power BI star schema",
          desc="Tested PySpark ETL with validation and dimensional modeling, built to run on Windows without Hadoop.",
          status=("39 tests passing", "ok"), chips=["PySpark", "pytest", "YAML", "Power BI"], glyph="star"),
-    dict(slug="autcore", num="07", cat="AI & GENAI / COMPUTER VISION", title="AutCore",
-         sub="AI-driven autism screening tool",
-         desc="Oculomotor and facial-behavior analysis, speech disfluency analysis, and a conversational screening assistant.",
-         status=("1st of 500 · HackHub'25", "gold"), chips=["Python", "TensorFlow", "OpenCV", "MediaPipe"], glyph="eye"),
-    dict(slug="ev", num="08", cat="DATA ENGINEERING / LAKEHOUSE", title="EV Fleet Lakehouse",
+    dict(slug="booking", num="07", cat="BACKEND / DJANGO", title="Facility Booking",
+         sub="Labs, equipment and halls for an incubator",
+         desc="Conflict checks per time slot and per equipment, an approval workflow, and a full booking history. Used by 140+ startups.",
+         status=("shipped internally", "gold"), chips=["Django", "PostgreSQL", "Bootstrap", "JavaScript"], glyph="calendar"),
+    dict(slug="whatsapp", num="08", cat="AI / AUTOMATION", title="WhatsApp Automation Agent",
+         sub="Daily WhatsApp updates into tracked tasks",
+         desc="LLM extraction with a rule-based fallback, carry-forward backlogs, and daily Excel / PDF reports.",
+         status=("shipped internally", "gold"), chips=["FastAPI", "PostgreSQL", "OpenAI / Gemini"], glyph="chat"),
+    dict(slug="luma", num="09", cat="FULL-STACK / SAAS", title="Luma",
+         sub="Tasks, habits and goals in one place",
+         desc="Tasks, habits, goals, notes, calendar and focus sessions across web and mobile, with Google Calendar sync.",
+         status=("in development", "cool"), chips=["Next.js", "React Native", "Supabase", "Stripe"], glyph="check"),
+    dict(slug="ev", num="10", cat="DATA ENGINEERING / LAKEHOUSE", title="EV Fleet Lakehouse",
          sub="Medallion architecture for fleet telemetry",
          desc="Bronze/Silver/Gold pipeline design consolidating vehicle telemetry, charging and maintenance data.",
          status=("in progress", "cool"), chips=["Databricks", "PySpark", "Delta Lake", "Unity Catalog"], glyph="layers"),
@@ -461,6 +469,17 @@ def glyph(d, kind, gx, gy):
             yy = gy + 50 - i * 20
             out += (f'<rect class="pulse" style="animation-delay:{i * 0.3:.1f}s" x="{gx}" y="{yy}" width="120" height="16" rx="4" '
                     f'fill="{t["raised"]}" stroke="{col}" stroke-width="2.4"/>')
+        return out
+    if kind == "calendar":
+        out = (f'<rect x="{gx + 4}" y="{gy}" width="112" height="70" rx="7" fill="{t["raised"]}" stroke="{s}" stroke-width="2"/>'
+               f'<line x1="{gx + 4}" y1="{gy + 17}" x2="{gx + 116}" y2="{gy + 17}" stroke="{s}" stroke-width="2"/>')
+        for r in range(3):
+            for c in range(5):
+                i = r * 5 + c
+                on = i in (2, 8, 11)
+                cls = f' class="pulse" style="animation-delay:{i * 0.15:.2f}s"' if on else ""
+                out += (f'<rect{cls} x="{gx + 13 + c * 20}" y="{gy + 24 + r * 15}" width="14" height="10" rx="2.5" '
+                        f'fill="{a if on else "none"}" stroke="{a if on else s}" stroke-width="1.6"/>')
         return out
     return ""
 
