@@ -1,20 +1,21 @@
 import { projects } from "@/lib/data/projects";
 import type { Project } from "@/lib/types";
 
-// Alternates the two sides of the work (data, then apps) so the street reads
-// as one body of work, with everything not listed following in file order.
+// Display order for the project book and /work. The first five are fixed picks;
+// the rest are ranked by how far they got (real users, shipped, tested) and
+// anything not listed follows in file order.
 const ORDER = [
-  "data-pipeline-sentinel",
   "abov-hr",
-  "reckitt-sales-analytics-pipeline",
   "women360",
-  "ev-fleet-lakehouse-platform",
-  "task-goal-tracker",
-  "autcore",
   "aic-erp",
-  "aic-worklog-automation",
+  "data-pipeline-sentinel",
+  "autcore",
+  "reckitt-sales-analytics-pipeline", // tested PySpark ETL, 39 tests
+  "aic-facility-booking", // in use by 140+ startups
+  "aic-worklog-automation", // shipped internally
+  "task-goal-tracker", // Luma: live, in development
+  "ev-fleet-lakehouse-platform", // design and build in progress
   "last-mile-delivery-tracker",
-  "aic-facility-booking",
 ];
 
 export function orderedProjects(): Project[] {
