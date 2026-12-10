@@ -99,6 +99,7 @@ export const communitySocial: ActivityEntry[] = [
       "Mentor a group of primary school students every week, helping with schoolwork, confidence and the habits that keep them in school.",
       "Part of U&I's crowdfunding drive: I pitched the programme to several companies for CSR funding and run my own fundraiser, raising donations that go straight into the children's education.",
     ],
+    links: [{ label: "Support my fundraiser on Ketto", href: "https://www.ketto.org/fundraiser/rah-UI-1194555" }],
     photo: {
       kind: "event",
       src: "/uandi-photo-1.jpeg",
