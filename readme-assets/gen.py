@@ -352,8 +352,8 @@ PROJECTS = [
          status=("live demo", "ok"), chips=["Next.js", "Prisma", "PostgreSQL", "Auth.js"], glyph="match"),
     dict(slug="luma", num="02", cat="FULL-STACK / SAAS", title="Luma",
          sub="Tasks, habits and goals in one place",
-         desc="Tasks, habits, goals, notes, calendar and focus sessions across web and mobile, with Google Calendar sync.",
-         status=("in development", "cool"), chips=["Next.js", "React Native", "Supabase", "Stripe"], glyph="check"),
+         desc="Tasks, habits, goals, notes, calendar and a focus timer in one daily view. Web app live; mobile and calendar sync are designed, not built.",
+         status=("in development", "cool"), chips=["Next.js", "TypeScript", "Supabase", "Zod"], glyph="check"),
     dict(slug="erp", num="03", cat="BACKEND / DJANGO", title="Incubation ERP",
          sub="System of record for a startup incubator",
          desc="Replaced spreadsheets, email and WhatsApp: 5 roles, 11 Django apps, RBAC across 30+ resource types.",
@@ -378,6 +378,14 @@ PROJECTS = [
          sub="Medallion architecture for fleet telemetry",
          desc="Bronze/Silver/Gold pipeline design consolidating vehicle telemetry, charging and maintenance data.",
          status=("in progress", "cool"), chips=["Databricks", "PySpark", "Delta Lake", "Unity Catalog"], glyph="layers"),
+    dict(slug="finos", num="09", cat="FULL-STACK / PRIVACY", title="FinOS",
+         sub="Private, offline money planner",
+         desc="Salary, budgets, goals and a forecast to retirement. Data stays in the browser; installs on a phone and works offline.",
+         status=("live demo", "ok"), chips=["JavaScript", "SVG charts", "PWA", "Vercel"], glyph="grid"),
+    dict(slug="shieldmm", num="10", cat="QUANT / SIMULATION", title="ShieldMM",
+         sub="Adversarial market-making agent",
+         desc="Avellaneda-Stoikov maker with seven online defences, tested against spoofers and manipulators in its own exchange simulator.",
+         status=("30 held-out seeds", "ok"), chips=["Python", "Order-book sim", "Statistics", "Docker"], glyph="eye"),
 ]
 
 

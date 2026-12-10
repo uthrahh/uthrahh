@@ -507,7 +507,7 @@ export const projects: Project[] = [
     summary:
       "A cloud-native SaaS platform unifying menstrual, nutrition, sleep, activity, and mental-wellbeing tracking, with a dedicated Senior Mode for older adults.",
     categories: ["Full-Stack"],
-    technologies: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "Express", "PostgreSQL", "JWT", "React Router"],
+    technologies: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "Express", "Prisma", "PostgreSQL", "JWT", "Vitest", "Playwright", "Capacitor"],
     role: "Sole developer",
     context: "Independent product, in development",
     featured: false,
@@ -518,8 +518,7 @@ export const projects: Project[] = [
       alt: "Women360 dashboard showing unified health and wellness tracking",
       aspect: "4/3",
     },
-    // websiteUrl: "<live site URL once hosted>" — set this and the case
-    // study picks up a "Website" link automatically, no component changes.
+    websiteUrl: "https://women-360.vercel.app",
     links: [
       { label: "Repository", href: "https://github.com/uthrahh/Women360", kind: "repo" },
     ],
@@ -536,7 +535,7 @@ export const projects: Project[] = [
           "End-to-end tracking in one place: menstrual cycle, nutrition, activity, sleep, mental wellbeing, and preventive care share a single timeline, instead of the fragmented single-purpose apps most women stitch together today.",
           "Senior Mode is a fully separate navigation model, not a scaled-up version of the standard UI: high-contrast typography, larger touch targets, and a short list of plain-language tiles ('My health', 'My medicines', 'My appointments') that the user chooses themselves in Settings, rather than a fixed menu.",
           "Role-based access for three user types: the end user (Woman), a Wellness Coach with permission-gated visibility into a user's data, and an Admin managing users and content.",
-          "Frontend is built against a replaceable mock service layer (every feature calls a function in `src/services/*`, never `fetch` directly), so the real Express/PostgreSQL API, already scaffolded with JWT auth, can be wired in without touching any component.",
+          "Consent runs through it: each person decides who sees what, including coaches and family members who can be given view-only or view-and-update access and can be removed at any time.",
         ],
       },
       {
@@ -548,7 +547,7 @@ export const projects: Project[] = [
       {
         heading: "Status",
         body: [
-          "The Woman/end-user experience is complete against the mock service layer: authentication, onboarding, the full app shell, all core tracking modules, light/dark theming, and Senior Mode. The Express/PostgreSQL API exists alongside it; connecting the frontend to it end-to-end and building the Coach and Admin views is the next phase.",
+          "The web app is live on Vercel with an Express and PostgreSQL API on Render. Tracking, habits and goals, insights, Senior Mode, family profiles, coaches, guided programmes and admin tools are built, and the API has a large test suite including access control between accounts. An Android shell exists but is not yet verified on a device, and there is no iPhone app.",
         ],
       },
     ],
@@ -591,7 +590,7 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: "Repository", href: "https://github.com/uthrahh/Reckitt-Dashboard", kind: "repo" },
+      { label: "Repository", href: "https://github.com/uthrahh/FMCG-Dashboard", kind: "repo" },
     ],
     sections: [
       {
@@ -766,26 +765,23 @@ export const projects: Project[] = [
     slug: "task-goal-tracker",
     title: "Luma: Task Management & Goal Tracking SaaS",
     summary:
-      "A cross-platform SaaS unifying tasks, habits, goals, milestones, notes, calendar, notifications, and focus sessions in one place.",
+      "A calm life-management app that puts tasks, habits, goals, notes, a calendar and a focus timer on one daily surface.",
     categories: ["Full-Stack", "Software Engineering"],
     technologies: [
       "Next.js",
       "TypeScript",
-      "React Native",
-      "Expo",
       "Supabase",
       "PostgreSQL",
+      "Row-level security",
+      "Zod",
       "Tailwind CSS",
       "Framer Motion",
-      "Google Calendar API",
-      "Web Push",
-      "Stripe",
     ],
     role: "Sole developer",
     context: "Independent project, in development",
     featured: false,
     status: "Product in development",
-    websiteUrl: "https://wayfare101.vercel.app/",
+    websiteUrl: "https://web-rah22.vercel.app",
     cover: {
       kind: "product",
       alt: "Luma app showing unified tasks, habits, and goals",
@@ -804,14 +800,107 @@ export const projects: Project[] = [
       {
         heading: "What it does",
         body: [
-          "Unifies tasks, habits, goals, milestones, notes, calendar, notifications, and focus sessions into one cross-platform app, built for both web (Next.js) and mobile (React Native/Expo).",
+          "Brings tasks, habits, goals, notes, a calendar and a focus timer into one daily surface, wrapped in an illustrated environment that changes with the time of day.",
+          "It is a monorepo: a Next.js web app, shared TypeScript packages for types, validation and progress and streak logic, and a Supabase Postgres schema with row-level security.",
         ],
       },
       {
         heading: "Status",
-        body: ["In active development."],
+        body: [
+          "The web app is live on a real Supabase project, with email and password sign-in and password reset. Home, onboarding, five environment scenes, Goals, Habits, Notes and Calendar are built.",
+          "Calendar sync, billing, push notifications and the mobile app are designed in the docs but not built yet.",
+        ],
       },
     ],
+  },
+  {
+    slug: "shieldmm",
+    title: "ShieldMM: Adversarial Market-Making Agent",
+    summary:
+      "A market-making agent built to stay profitable and bounded while other traders try to exploit it, with the exchange simulator, adversaries and statistical harness used to test it.",
+    categories: ["Software Engineering", "Data Analytics & ML"],
+    technologies: ["Python", "Avellaneda–Stoikov", "Order-book simulation", "Statistical testing", "Docker", "GitHub Actions"],
+    role: "Sole developer",
+    context: "Yubi Engineering Campus Challenge, Problem 3",
+    featured: false,
+    status: "Completed",
+    links: [
+      { label: "Repository", href: "https://github.com/uthrahh/shieldmm", kind: "repo" },
+    ],
+    sections: [
+      {
+        heading: "Problem",
+        body: [
+          "A market maker earns the spread by always quoting a buy and a sell price. The traders on the other side can know more than it does: informed traders, toxic order floods, spoofers who fake liquidity, and manipulators who push the price so it quotes badly.",
+        ],
+      },
+      {
+        heading: "Solution",
+        body: [
+          "An Avellaneda–Stoikov market maker with seven online defences. They learn from trades alone how dangerous each side of the book is right now. A risk gate enforces hard limits whatever the strategy decides.",
+          "Around it sit an exchange simulator, several kinds of adversarial order flow, baseline agents, and a harness that compares agents on held-out seeds with confidence intervals and significance tests.",
+          "I also attacked my own agent. An optimiser searched for the worst manipulation attack, and the results show whether any attack pays against the hardened agent.",
+        ],
+      },
+      {
+        heading: "Limits",
+        body: [
+          "The simulator, adversaries and baselines are my own, so absolute PnL describes this market model and not a real venue. The simulator reproduces 4 of 7 stylized facts of real markets. Alone in the market, a simpler maker beats it in the toxic-burst regime.",
+        ],
+      },
+    ],
+    metrics: [
+      { label: "Runtime dependencies", value: "0" },
+      { label: "Held-out seeds", value: "30" },
+      { label: "Online defences", value: "7" },
+    ],
+    cover: {
+      kind: "dashboard",
+      alt: "ShieldMM report showing leaderboard, equity and inventory against the hidden fair value",
+      aspect: "4/3",
+    },
+  },
+  {
+    slug: "finos",
+    title: "FinOS: Private Money Planner",
+    summary:
+      "A private, offline money planner: salary, budgets, expenses, savings, goals and a month-by-month forecast. Everything stays in the browser.",
+    categories: ["Software Engineering", "Full-Stack"],
+    technologies: ["JavaScript", "SVG charts", "Service worker", "Vercel"],
+    role: "Sole developer",
+    context: "Independent project",
+    featured: false,
+    status: "Completed",
+    websiteUrl: "https://finos-two.vercel.app",
+    links: [
+      { label: "Repository", href: "https://github.com/uthrahh/FinOS", kind: "repo" },
+    ],
+    sections: [
+      {
+        heading: "Problem",
+        body: [
+          "Most money apps want an account and send your numbers to a server. I wanted a planner that works offline and keeps its data on the device.",
+        ],
+      },
+      {
+        heading: "Solution",
+        body: [
+          "Salary and its variables, budgets, expenses, savings and goals, from a small bag to a house, with a forecast from the first paycheque to retirement. Data lives in the browser's local storage, a Content-Security-Policy blocks network access, and Settings can export a backup.",
+          "Money is handled as integer paise. The calculation engine has no DOM code and is covered by 20+ checks. The app builds to one offline HTML file with fonts embedded, and installs on a phone as a home-screen app.",
+        ],
+      },
+      {
+        heading: "Limits",
+        body: [
+          "Tax figures are estimates (simplified new regime) and forecasts are projections. Data does not sync between devices. It is not financial advice.",
+        ],
+      },
+    ],
+    cover: {
+      kind: "screenshot",
+      alt: "FinOS dashboard showing what is left to spend and a forecast",
+      aspect: "4/3",
+    },
   },
 ];
 

@@ -10,6 +10,8 @@ const ORDER = [
   "women360",
   "ev-fleet-lakehouse-platform",
   "task-goal-tracker",
+  "shieldmm",
+  "finos",
   "autcore",
   "aic-erp",
   "aic-worklog-automation",

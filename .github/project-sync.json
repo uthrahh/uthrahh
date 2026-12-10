@@ -1,0 +1,96 @@
+{
+  "FinOS": {
+    "slug": "finos",
+    "readme_card": "finos",
+    "pushed_at": "2026-12-10T11:04:21Z",
+    "readme_sha": null
+  },
+  "Women360": {
+    "slug": "women360",
+    "readme_card": null,
+    "pushed_at": "2026-12-10T09:39:30Z",
+    "readme_sha": null
+  },
+  "shieldmm": {
+    "slug": "shieldmm",
+    "readme_card": "shieldmm",
+    "pushed_at": "2026-12-05T19:05:00Z",
+    "readme_sha": null
+  },
+  "Luma": {
+    "slug": "task-goal-tracker",
+    "readme_card": "luma",
+    "pushed_at": "2026-12-04T18:27:41Z",
+    "readme_sha": null
+  },
+  "Data-Pipeline-Sentinel": {
+    "slug": "data-pipeline-sentinel",
+    "readme_card": "sentinel",
+    "pushed_at": "2026-10-29T07:17:54Z",
+    "readme_sha": null
+  },
+  "AIC-Enterprise-Resource-Planning": {
+    "slug": "aic-erp",
+    "readme_card": "erp",
+    "pushed_at": "2026-09-28T02:32:42Z",
+    "readme_sha": null
+  },
+  "FMCG-Dashboard": {
+    "slug": "reckitt-sales-analytics-pipeline",
+    "readme_card": "fmcg",
+    "pushed_at": "2026-09-27T11:41:01Z",
+    "readme_sha": null
+  },
+  "AI-Powered-SAP-ERP-Intelligence-Assistant": {
+    "slug": null,
+    "readme_card": null,
+    "pushed_at": "2026-09-27T11:40:05Z",
+    "readme_sha": null,
+    "skipped": "PoC: synthetic data, docs and plan only; the code is unpublished"
+  },
+  "EV-Fleet-Lakehouse-Platform": {
+    "slug": "ev-fleet-lakehouse-platform",
+    "readme_card": "ev",
+    "pushed_at": "2026-09-27T11:39:24Z",
+    "readme_sha": null
+  },
+  "AIC-Whatsapp-Automation-Platform": {
+    "slug": "aic-worklog-automation",
+    "readme_card": "whatsapp",
+    "pushed_at": "2026-09-26T21:44:01Z",
+    "readme_sha": null
+  },
+  "Databricks-AIPowered-DataEngg-Assistant": {
+    "slug": null,
+    "readme_card": null,
+    "pushed_at": "2026-09-03T11:18:14Z",
+    "readme_sha": null,
+    "skipped": "README is one line, almost no code"
+  },
+  "Last-Mile-Delivery-Tracker": {
+    "slug": "last-mile-delivery-tracker",
+    "readme_card": null,
+    "pushed_at": "2026-08-24T19:21:28Z",
+    "readme_sha": null
+  },
+  "Certificate-Generator": {
+    "slug": null,
+    "readme_card": null,
+    "pushed_at": "2026-06-30T16:44:13Z",
+    "readme_sha": null,
+    "skipped": "no README"
+  },
+  "AIC-CIIC-Facility-Booking": {
+    "slug": "aic-facility-booking",
+    "readme_card": null,
+    "pushed_at": "2026-06-27T21:54:53Z",
+    "readme_sha": null
+  },
+  "AbovHR": {
+    "slug": "abov-hr",
+    "readme_card": "abov",
+    "pushed_at": null,
+    "readme_sha": null,
+    "note": "not in the public repo list on 2026-12-10 (private or renamed?)"
+  }
+}
