@@ -69,6 +69,23 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
   );
 }
 
+/** Inline link to one of my products: its live site if hosted, otherwise its repo. */
+function ProductLink({ slug, children }: { slug: string; children: React.ReactNode }) {
+  const p = projects.find((x) => x.slug === slug);
+  const href = p?.websiteUrl ?? p?.links.find((l) => l.kind === "repo")?.href;
+  if (!href) return <span className="font-semibold text-ink">{children}</span>;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-semibold text-accent-strong underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
+    >
+      {children}
+    </a>
+  );
+}
+
 export function PlayerCard() {
   const [side, setSide] = useState<Side>("app");
   const openResume = useResumeModal();
@@ -159,8 +176,9 @@ export function PlayerCard() {
                 tools with logins and roles, booking and scheduling systems, dashboards, and automations that take repetitive
                 work off a team, with AI where it genuinely helps. I work in Next.js, React, Django, FastAPI and PostgreSQL,
                 test as I go, and leave code the next developer can pick up. At AIC-CIIC I built the ERP that became the
-                incubation centre&apos;s system of record and a booking system used by 140+ startups. Two of my own products, a
-                recruitment portal and a preventive healthcare app, are in testing now.
+                incubation centre&apos;s system of record and a booking system used by 140+ startups. Two of my own products are in
+                testing now: <ProductLink slug="abov-hr">Abov</ProductLink>, a recruitment portal, and{" "}
+                <ProductLink slug="women360">Women360</ProductLink>, a preventive healthcare app.
               </p>
               <p>
                 <span className="font-semibold text-ink">Data engineer.</span> I&apos;m good at the unglamorous middle of
