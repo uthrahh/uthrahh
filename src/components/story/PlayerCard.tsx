@@ -149,13 +149,18 @@ export function PlayerCard() {
 
           <div className="min-w-0">
             <div className="space-y-5 text-[clamp(1rem,0.4vw+0.9rem,1.2rem)] leading-relaxed text-ink-muted" data-reveal="">
+              <p className="text-ink">
+                Hi, I&apos;m Pavithra, a final-year computer science student at VIT Chennai. I work on both sides of a
+                product: the app people use and the data behind it.
+              </p>
               <p>
                 <span className="font-semibold text-ink">Freelance application developer.</span> I build full-stack web apps
                 end to end: the database, the API and the interface, deployed and handed over. That covers portals and internal
                 tools with logins and roles, booking and scheduling systems, dashboards, and automations that take repetitive
                 work off a team, with AI where it genuinely helps. I work in Next.js, React, Django, FastAPI and PostgreSQL,
                 test as I go, and leave code the next developer can pick up. At AIC-CIIC I built the ERP that became the
-                incubation centre&apos;s system of record and a booking system used by 140+ startups.
+                incubation centre&apos;s system of record and a booking system used by 140+ startups. Two of my own products, a
+                recruitment portal and a preventive healthcare app, are in testing now.
               </p>
               <p>
                 <span className="font-semibold text-ink">Data engineer.</span> I&apos;m good at the unglamorous middle of
@@ -165,8 +170,10 @@ export function PlayerCard() {
                 Sentinel, a tool that watches Databricks jobs and helps fix them when they fail.
               </p>
               <p>
-                Final-year CSE at VIT, chairperson of the Open Source Programming Club (250+ members), and 1st of 500
-                teams at HackHub&apos;25.
+                <span className="font-semibold text-ink">How I work.</span> I use AI every day, and I review everything it
+                touches before it ships. I keep clients in the loop the way years of sponsor outreach taught me to: a clear
+                ask, a steady follow-up, no surprises. Outside client work I chair the Open Source Programming Club (250+
+                members), and my team placed 1st of 500 at HackHub&apos;25.
               </p>
             </div>
 

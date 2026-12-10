@@ -1,7 +1,11 @@
 import type { LanguageEntry } from "@/lib/types";
 
-export const interests =
-  "I'm as interested in why a company makes the calls it does as I am in the systems behind them. What made a product win a market, what made a well-funded one lose it, how a team decides what to build next when the data is incomplete. Running a 250+ member club for two years is where this became concrete: budgets, sponsorships, recruitment, and coordinating design, technical, and outreach teams toward one outcome taught me most of what I know about organizations under real constraints. I look for that same intersection in the work itself, data and analytics platforms that exist because a business needed to see something clearly enough to decide.";
+// "Beyond the pipeline": one string per paragraph.
+export const interests: string[] = [
+  "I like the people side of the work as much as the code. At VIT Chennai's Open Source Programming Club, first as Vice Chairperson and now as Chairperson, I've spent the last few years reaching out to sponsors, companies, professors and speakers, while also running events and hiring for the team. In 2025-26, up against clubs that had been around far longer, we were named VIT's Best Tech Club.",
+  "I do the same now for U&I, a pan-India nonprofit that teaches and mentors under-served children, where I handle CSR outreach for our crowdfunding campaign. Both have taught me the same three things: keep the ask clear, follow up politely, and stay patient when people don't respond the way you expected.",
+  "Some of it comes from home. My parents come from management, my dad from sales, so I grew up around talk of strategy, leading teams and how a business actually runs. It's why I care about what my work changes for the people using it, and why I'd rather understand the business behind an app than build it blind.",
+];
 
 export const languages: LanguageEntry[] = [
   { name: "English", proficiency: "Full professional proficiency" },

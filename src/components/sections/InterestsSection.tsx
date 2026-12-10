@@ -12,9 +12,13 @@ export function InterestsSection() {
           <div id="interests" data-reveal="" className="relative overflow-hidden rounded-2xl border border-border bg-paper-raised p-6 sm:p-8">
             <div aria-hidden="true" className="accent-glow pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full" />
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent-strong">
-              What I&apos;m curious about
+              The people side
             </p>
-            <p className="relative mt-4 text-[15.5px] leading-relaxed text-ink-muted">{interests}</p>
+            <div className="relative mt-4 space-y-4 text-[15.5px] leading-relaxed text-ink-muted">
+              {interests.map((t, i) => (
+                <p key={i} className={i === 0 ? "text-ink" : undefined}>{t}</p>
+              ))}
+            </div>
           </div>
 
           <div id="languages" data-reveal="" className="rounded-2xl border border-border bg-paper-raised p-6 sm:p-8">
