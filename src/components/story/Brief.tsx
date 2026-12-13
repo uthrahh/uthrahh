@@ -1,10 +1,13 @@
 "use client";
 
-import { forwardRef, useState, type FormEvent, type ReactNode } from "react";
+import { forwardRef, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { EmailCopy } from "@/components/EmailCopy";
 import { ArrowUpRight } from "@/components/icons";
-import { BUILD, CONTACT, HIRE, type InquiryKind } from "@/lib/inquiry";
+import { useProjectModal } from "@/components/ProjectModalProvider";
+import { BUILD, CONTACT, FEATURE_PROOF, HIRE, inquiryRows, type Inquiry, type InquiryKind } from "@/lib/inquiry";
+import { getProject } from "@/lib/data/projects";
 import { site } from "@/lib/data/site";
+import { shortTitle } from "@/lib/projectOrder";
 import { scrollToId } from "@/lib/scroll";
 
 type Status = { state: "idle" | "sending" | "sent" } | { state: "error"; message: string };
@@ -130,6 +133,88 @@ const EMPTY = {
   link: "",
 };
 
+type Form = typeof EMPTY;
+
+const DRAFT_KEY = "brief-draft";
+
+/** A blank form, with budgets in USD for visitors outside India. */
+function blank(): Form {
+  let tz = "";
+  try {
+    tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+  } catch {}
+  const india = !tz || tz === "Asia/Kolkata" || tz === "Asia/Calcutta";
+  return { ...EMPTY, currency: india ? "INR" : "USD" };
+}
+
+/**
+ * The form as the visitor left it (folding the panel away, reloading or
+ * visiting another page unmounts it). Brief only mounts after a click, never
+ * on the server, but guard anyway.
+ */
+function initial(preset?: string): Form {
+  const base = blank();
+  if (typeof window === "undefined") return { ...base, what: preset ?? "" };
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null") as { f?: Partial<Form>; preset?: string } | null;
+    if (saved?.f) {
+      const f = { ...base, ...saved.f, website: "" };
+      // A service card picked since the draft was saved wins over the saved choice.
+      if (preset && preset !== saved.preset) f.what = preset;
+      return f;
+    }
+  } catch {}
+  return { ...base, what: preset ?? "" };
+}
+
+function clearDraft() {
+  try {
+    sessionStorage.removeItem(DRAFT_KEY);
+  } catch {}
+}
+
+/** Under the features: past projects that already have each ticked one. */
+function FeatureProof({ features }: { features: string[] }) {
+  const openProject = useProjectModal();
+  if (!features.length) return null;
+  return (
+    <ul aria-live="polite" className="mt-3.5 space-y-1.5 text-[13px] leading-snug text-ink-muted">
+      {features.map((feat) => {
+        const slugs = FEATURE_PROOF[feat as keyof typeof FEATURE_PROOF] ?? [];
+        const found = slugs.flatMap((slug) => {
+          const p = getProject(slug);
+          return p ? [{ slug, title: shortTitle(p) }] : [];
+        });
+        return (
+          <li key={feat}>
+            <span className="font-semibold text-ink">{feat}:</span>{" "}
+            {found.length ? (
+              <>
+                seen in{" "}
+                {found.map((p, i) => (
+                  <span key={p.slug}>
+                    {i > 0 ? ", " : null}
+                    <button
+                      type="button"
+                      onClick={() => openProject(p.slug)}
+                      data-cursor="Open"
+                      className="font-semibold text-accent underline decoration-accent/40 underline-offset-2 hover:text-amber"
+                    >
+                      {p.title}
+                    </button>
+                  </span>
+                ))}
+              </>
+            ) : (
+              "not in a project here yet. I'll cover it in my reply."
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 type Props = {
   kind: InquiryKind;
   onKind: (k: InquiryKind) => void;
@@ -138,9 +223,18 @@ type Props = {
 };
 
 export const Brief = forwardRef<HTMLFormElement, Props>(function Brief({ kind, onKind, preset }, ref) {
-  const [f, setF] = useState({ ...EMPTY, what: preset ?? "" });
+  const [f, setF] = useState(() => initial(preset));
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [lastPreset, setLastPreset] = useState(preset);
+
+  // Keep the draft for this tab session (never the honeypot). Skipped once
+  // sent, so a sent brief doesn't come back as a draft.
+  useEffect(() => {
+    if (status.state === "sent") return;
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ f: { ...f, website: "" }, preset: lastPreset }));
+    } catch {}
+  }, [f, lastPreset, status.state]);
 
   // A service card was used: pick that option (adjusting state during render,
   // not in an effect, per React's guidance).
@@ -149,7 +243,7 @@ export const Brief = forwardRef<HTMLFormElement, Props>(function Brief({ kind, o
     if (preset) setF((cur) => ({ ...cur, what: preset }));
   }
 
-  const set = <K extends keyof typeof EMPTY>(k: K, v: (typeof EMPTY)[K]) => setF((cur) => ({ ...cur, [k]: v }));
+  const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((cur) => ({ ...cur, [k]: v }));
   const toggle = (v: string) =>
     setF((cur) => ({ ...cur, features: cur.features.includes(v) ? cur.features.filter((x) => x !== v) : [...cur.features, v] }));
 
@@ -185,6 +279,7 @@ export const Brief = forwardRef<HTMLFormElement, Props>(function Brief({ kind, o
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && data.ok) {
+        clearDraft();
         setStatus({ state: "sent" });
         window.setTimeout(() => scrollToId("brief", 96), 60);
         return;
@@ -218,7 +313,8 @@ export const Brief = forwardRef<HTMLFormElement, Props>(function Brief({ kind, o
         <button
           type="button"
           onClick={() => {
-            setF({ ...EMPTY });
+            clearDraft();
+            setF(blank());
             setStatus({ state: "idle" });
           }}
           className="mt-7 font-mono text-[12px] font-bold uppercase tracking-[0.18em] text-accent hover:text-amber"
@@ -230,6 +326,18 @@ export const Brief = forwardRef<HTMLFormElement, Props>(function Brief({ kind, o
   }
 
   const sending = status.state === "sending";
+
+  // Fallback when the server can't send: the same answers, ready in an email.
+  const mailto =
+    status.state === "error" && status.message === "server"
+      ? `mailto:${site.email}?subject=${encodeURIComponent(
+          kind === "build" ? `Project brief from ${f.name || "the site"}` : `Role from ${f.company || f.name || "the site"}`
+        )}&body=${encodeURIComponent(
+          inquiryRows({ kind, ...f, features: kind === "build" ? f.features : [] } as Inquiry)
+            .map(([k, v]) => `${k}: ${v}`)
+            .join("\n")
+        )}`
+      : "";
 
   return (
     <form
@@ -284,6 +392,7 @@ export const Brief = forwardRef<HTMLFormElement, Props>(function Brief({ kind, o
               What should it do?
             </Legend>
             <Chips name="features" options={BUILD.features} value={f.features} onChange={toggle} multiple />
+            <FeatureProof features={f.features} />
           </fieldset>
 
           <fieldset className="mt-8">
@@ -418,8 +527,11 @@ export const Brief = forwardRef<HTMLFormElement, Props>(function Brief({ kind, o
         <div role="alert" className="mt-6 rounded-xl border-2 border-accent/60 bg-accent/10 px-4 py-3 text-sm text-ink">
           {status.message === "server" ? (
             <>
-              Sorry, that didn&apos;t send. Your answers are still here, so try again in a moment, or email me at{" "}
-              <EmailCopy email={site.email} className="font-semibold text-accent" />.
+              Sorry, that didn&apos;t send. Your answers are still here: try again in a moment, or{" "}
+              <a href={mailto} className="font-semibold text-accent underline underline-offset-2">
+                send them from your email app
+              </a>
+              . My address is <EmailCopy email={site.email} className="font-semibold text-accent" />.
             </>
           ) : (
             status.message

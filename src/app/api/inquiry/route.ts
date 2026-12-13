@@ -12,16 +12,37 @@ import { site } from "@/lib/data/site";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Best-effort flood guard: a handful of briefs per address per 10 minutes.
+// The map lives in memory, so on serverless hosting each instance keeps its
+// own count; it slows a flood down rather than stopping a determined one.
 const WINDOW_MS = 10 * 60 * 1000;
 const LIMIT = 5;
+const MAX_TRACKED = 5000;
+const MAX_BODY = 20_000; // bytes; a full brief with a long message is well under this
 const hits = new Map<string, number[]>();
 
 function limited(ip: string) {
   const now = Date.now();
+  // Drop addresses whose last brief is older than the window, so the map can't grow forever.
+  for (const [key, times] of hits) {
+    if (!times.length || now - times[times.length - 1] >= WINDOW_MS) hits.delete(key);
+  }
+  if (hits.size >= MAX_TRACKED) hits.clear();
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
   recent.push(now);
   hits.set(ip, recent);
   return recent.length > LIMIT;
+}
+
+/** Only accept posts from this site's own pages. Requests with no Origin header (curl, some older browsers) are let through. */
+function crossOrigin(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  try {
+    const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? new URL(request.url).host;
+    return new URL(origin).host !== host;
+  } catch {
+    return true;
+  }
 }
 
 const text = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -76,9 +97,23 @@ function clean(body: Record<string, unknown>): Inquiry | string {
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
 export async function POST(request: Request) {
+  if (crossOrigin(request)) {
+    return Response.json({ ok: false, error: "That request came from another site." }, { status: 403 });
+  }
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) {
+    return Response.json({ ok: false, error: "That brief is too long. Please shorten the message." }, { status: 413 });
+  }
+
   let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    // Read as text so the size holds even when content-length is missing or wrong.
+    const raw = await request.text();
+    if (raw.length > MAX_BODY) {
+      return Response.json({ ok: false, error: "That brief is too long. Please shorten the message." }, { status: 413 });
+    }
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("not an object");
+    body = parsed as Record<string, unknown>;
   } catch {
     return Response.json({ ok: false, error: "That didn't come through properly. Please try again." }, { status: 400 });
   }
@@ -86,7 +121,9 @@ export async function POST(request: Request) {
   // Honeypot: people never see this field, bots fill it in. Pretend it worked.
   if (text(body.website)) return Response.json({ ok: true });
 
-  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  // First x-forwarded-for entry is the client as seen by the edge proxy.
+  const ip =
+    (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || request.headers.get("x-real-ip")?.trim() || "unknown";
   if (limited(ip)) {
     return Response.json({ ok: false, error: "That's a few briefs in a row. Please wait a few minutes." }, { status: 429 });
   }

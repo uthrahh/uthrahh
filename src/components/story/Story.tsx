@@ -14,11 +14,11 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const PINNED = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
 
 const TERMINAL = [
-  { t: "$ pytest -q", k: "cmd" },
-  { t: "39 passed in 4.2s", k: "ok" },
-  { t: "$ curl /api/pipelines", k: "cmd" },
-  { t: "HTTP/2 200", k: "ok" },
-  { t: "> OPTIMIZE gold.fact_sales", k: "cmd" },
+  { t: "$ pytest", k: "cmd" },
+  { t: "39 passed", k: "ok" },
+  { t: "> validate, clean, build", k: "cmd" },
+  { t: "fact_sales + 6 dimensions", k: "ok" },
+  { t: "> export curated CSV", k: "cmd" },
 ] as const;
 
 /** Types the terminal out once, a character at a time. */
@@ -59,14 +59,6 @@ function Terminal() {
           );
         })}
         {typed >= total ? <span className="caret inline-block h-4 w-2 bg-[#ffb547] align-middle" /> : null}
-        <div aria-hidden="true" className="absolute right-5 top-5 flex flex-col gap-0 font-mono text-[11px] leading-[2.05] text-[#8d96a6]">
-          {["01", "02", "03", "04", "05", "06"].map((n, i) => (
-            <span key={n} className="flex items-center gap-2">
-              {n}
-              <span className={`h-px ${i === 0 ? "w-8 bg-[#f4f1ea]" : "w-3 bg-[#2b3341]"}`} />
-            </span>
-          ))}
-        </div>
       </div>
     </div>
   );
@@ -218,8 +210,7 @@ export function Story() {
             anticipatePin: 1,
           },
         });
-        tl.to(".story__cue", { autoAlpha: 0, y: 16, duration: 0.08 }, 0)
-          .to(".story__l1", { autoAlpha: 0, y: -26, duration: 0.14 }, 0.14)
+        tl.to(".story__l1", { autoAlpha: 0, y: -26, duration: 0.14 }, 0.14)
           .fromTo(".story__l2", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.14 }, 0.24)
           .to(".story__vs", { autoAlpha: 0, scale: 0.7, duration: 0.14 }, 0.22)
           .to(".story__art-app", { xPercent: -110, duration: 0.42 }, 0.26)
@@ -246,8 +237,8 @@ export function Story() {
         ref={stage}
         className="story-pinned relative h-screen w-full overflow-hidden"
         style={{ "--s": 0.8 } as CSSProperties}
-        aria-hidden="true"
       >
+        <div aria-hidden="true" className="contents">
         <div className="absolute inset-y-0 left-0 w-1/2 bg-[#f4f1ea]">
           <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0,transparent_calc(25%-1px),rgba(22,19,15,0.06)_calc(25%-1px),rgba(22,19,15,0.06)_25%)]" />
         </div>
@@ -297,22 +288,32 @@ export function Story() {
           <span className="rounded-r-full bg-[#1c222c] py-3 pl-9 pr-8 text-[clamp(1.1rem,2.2vw,2.2rem)] font-black uppercase text-[#ffb547]">Data</span>
         </div>
 
-        <div className="story__cue absolute bottom-[12%] left-1/2 z-10 -translate-x-1/2">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#ff6a13] px-6 py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-[#16130f] shadow-[0_10px_30px_-10px_rgba(255,106,19,0.7)]">
-            Scroll down <span aria-hidden="true">↓</span>
-          </span>
-        </div>
-
         <div className="absolute bottom-0 left-1/2 z-[5] h-[74%] -translate-x-1/2">
           <div className="story__cat h-full">
             <GitCat className="h-full w-auto" />
           </div>
         </div>
 
-        <div className="story__caption absolute bottom-[5%] left-1/2 z-10 -translate-x-1/2">
-          <span className="whitespace-nowrap rounded-md bg-[#f4f1ea] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#16130f] shadow-[0_8px_30px_-10px_rgba(0,0,0,0.6)]">
-            Freelance app developer + data engineer
-          </span>
+        </div>
+
+        <div className="story__bar absolute bottom-[5%] left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-3 xl:flex-row">
+          <p className="whitespace-nowrap rounded-md bg-[#f4f1ea] px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#16130f] shadow-[0_8px_30px_-10px_rgba(0,0,0,0.6)]">
+            {site.name}: freelance app developer + data engineer
+          </p>
+          <button
+            type="button"
+            onClick={() => openBuildBrief()}
+            className="h-11 whitespace-nowrap rounded-full bg-[#ff6a13] px-6 text-sm font-black uppercase tracking-wider text-[#16130f] shadow-[0_10px_30px_-10px_rgba(255,106,19,0.7)] transition-colors hover:bg-[#ffb547]"
+          >
+            Work with me
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToId("projects")}
+            className="h-11 whitespace-nowrap rounded-full border-2 border-[#f4f1ea] bg-[#0f1217]/80 px-6 text-sm font-black uppercase tracking-wider text-[#f4f1ea] transition-colors hover:border-[#ff6a13] hover:text-[#ff8a3d]"
+          >
+            See the work
+          </button>
         </div>
       </div>
 
@@ -345,7 +346,7 @@ export function Story() {
         <div className="mt-8 flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={openBuildBrief}
+            onClick={() => openBuildBrief()}
             className="inline-flex min-h-12 items-center rounded-full bg-accent px-7 text-sm font-bold uppercase tracking-wider text-accent-ink"
           >
             Work with me

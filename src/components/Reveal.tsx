@@ -39,10 +39,20 @@ export function RevealObserver() {
     observeAll();
     // Sections that render later (filtered project grids, expanded lists)
     // get picked up without each one wiring its own observer.
-    const mo = new MutationObserver(observeAll);
+    // Batched to one scan per frame, since a burst of insertions would
+    // otherwise rescan the whole document once per mutation.
+    let raf = 0;
+    const mo = new MutationObserver(() => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        observeAll();
+      });
+    });
     mo.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      if (raf) cancelAnimationFrame(raf);
       io.disconnect();
       mo.disconnect();
     };

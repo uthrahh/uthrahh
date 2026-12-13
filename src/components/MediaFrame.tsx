@@ -1,20 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { MediaAsset, MediaKind } from "@/lib/types";
-
-const KIND_LABEL: Record<MediaKind, string> = {
-  screenshot: "Project screenshot",
-  website: "Website screenshot",
-  code: "Code snapshot",
-  architecture: "Architecture",
-  dashboard: "Dashboard",
-  product: "Product UI",
-  team: "Team photo",
-  event: "Event photo",
-  documentation: "Documentation",
-  portrait: "Profile photo",
-};
+import type { MediaAsset } from "@/lib/types";
 
 const ASPECT_CLASS: Record<NonNullable<MediaAsset["aspect"]>, string> = {
   "16/9": "aspect-[16/9]",
@@ -24,79 +11,18 @@ const ASPECT_CLASS: Record<NonNullable<MediaAsset["aspect"]>, string> = {
   "3/4": "aspect-[3/4]",
 };
 
-function KindIcon({ kind }: { kind: MediaKind }) {
-  const common = { stroke: "currentColor", strokeWidth: 1.2, fill: "none" } as const;
-  switch (kind) {
-    case "screenshot":
-    case "website":
-    case "product":
-      return (
-        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-          <rect x="2" y="4" width="18" height="14" rx="1" {...common} />
-          <path d="M2 8h18" {...common} />
-          <circle cx="5" cy="6" r="0.6" fill="currentColor" stroke="none" />
-        </svg>
-      );
-    case "code":
-      return (
-        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-          <path d="M8 5 3 11l5 6M14 5l5 6-5 6" {...common} strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "architecture":
-      return (
-        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-          <rect x="2" y="3" width="6" height="4" {...common} />
-          <rect x="14" y="3" width="6" height="4" {...common} />
-          <rect x="8" y="15" width="6" height="4" {...common} />
-          <path d="M5 7v4h12V7M11 11v4" {...common} />
-        </svg>
-      );
-    case "dashboard":
-      return (
-        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-          <path d="M4 17V9M11 17V4M18 17v-6" {...common} strokeLinecap="round" />
-          <path d="M2 19h18" {...common} strokeLinecap="round" />
-        </svg>
-      );
-    case "team":
-    case "event":
-      return (
-        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-          <circle cx="8" cy="8" r="3" {...common} />
-          <circle cx="15" cy="9" r="2.4" {...common} />
-          <path d="M3 18c0-3 2.5-5 5-5s5 2 5 5M13 18c.3-2.2 1.8-4 4-4s4.2 1.6 4.5 4" {...common} strokeLinecap="round" />
-        </svg>
-      );
-    case "documentation":
-      return (
-        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-          <path d="M6 2h7l4 4v14H6z" {...common} strokeLinejoin="round" />
-          <path d="M13 2v4h4" {...common} strokeLinejoin="round" />
-          <path d="M8.5 12h6M8.5 15h6" {...common} strokeLinecap="round" />
-        </svg>
-      );
-    case "portrait":
-      return (
-        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-          <circle cx="11" cy="8.5" r="3.5" {...common} />
-          <path d="M4 19c0-4 3-7 7-7s7 3 7 7" {...common} strokeLinecap="round" />
-        </svg>
-      );
-  }
-}
-
+/** Shown when an asset has no image yet (or it fails to load): the alt text set
+ * as a plain typographic tile, so it reads as a cover rather than a gap. */
 function Placeholder({ asset }: { asset: MediaAsset }) {
   return (
     <div
       role="img"
       aria-label={asset.alt}
-      className="media-placeholder absolute inset-0 flex flex-col items-center justify-center gap-2.5 rounded-lg border border-dashed border-border-strong bg-paper-sunken text-ink-faint"
+      className="absolute inset-0 flex items-end bg-[#16130f] p-5"
     >
-      <KindIcon kind={asset.kind} />
-      <span className="font-mono text-[10px] uppercase tracking-widest">
-        {KIND_LABEL[asset.kind]}
-      </span>
+      <p aria-hidden="true" className="line-clamp-3 text-[15px] font-semibold leading-snug text-[#f4f1ea]">
+        {asset.alt}
+      </p>
     </div>
   );
 }
@@ -197,8 +123,8 @@ function Lightbox({
 }
 
 /**
- * Renders `asset.src` when it loads successfully; falls back to the
- * labeled placeholder automatically if the file is missing (404) or not
+ * Renders `asset.src` when it loads successfully; falls back to a
+ * typographic tile automatically if the file is missing (404) or not
  * yet provided. This means media paths can be filled in ahead of time
  * (see MEDIA_CHECKLIST.md) and start rendering the instant the real file
  * is dropped into /public, with no code changes.

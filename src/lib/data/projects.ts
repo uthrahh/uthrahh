@@ -231,7 +231,7 @@ export const projects: Project[] = [
       {
         heading: "Problem",
         body: [
-          "Job search, understanding whether a role actually fits, closing the skill gaps standing in the way, and — on the other side — hiring against transparent match data instead of guesswork are typically scattered across separate tools with no shared thread between them.",
+          "Job search, understanding whether a role actually fits, closing the skill gaps standing in the way, and, on the other side, hiring against transparent match data instead of guesswork are typically scattered across separate tools with no shared thread between them.",
         ],
       },
       {
@@ -239,7 +239,7 @@ export const projects: Project[] = [
         body: [
           "Candidate side: search real openings by skill/location/work mode, a career-guidance assessment surfacing potential role paths, and structured skill-building roadmaps toward a target role.",
           "Employer side: post jobs, track applicants through a hiring pipeline, and see match scores between candidates and roles instead of manually screening resumes.",
-          "Role-based access spans four account types — Candidate, Employer, Institution admin, and platform Admin — each with a distinct view into the same underlying data.",
+          "Role-based access spans four account types (Candidate, Employer, Institution admin, and platform Admin), each with a distinct view into the same underlying data.",
         ],
       },
       {
@@ -251,13 +251,13 @@ export const projects: Project[] = [
       {
         heading: "Engineering practice",
         body: [
-          "Documented beyond the code itself: a system-architecture doc (schema, RBAC model, API surface, and what's explicitly not implemented yet), a data-flow and third-party-dependency inventory, an accessibility/SEO/performance/security self-audit, a legal and IP risk register, and a deployment checklist — the kind of documentation set usually associated with a team handoff, written solo.",
+          "Documented beyond the code itself: a system-architecture doc (schema, RBAC model, API surface, and what's explicitly not implemented yet), a data-flow and third-party-dependency inventory, an accessibility/SEO/performance/security self-audit, a legal and IP risk register, and a deployment checklist. That's the kind of documentation set usually associated with a team handoff, written solo.",
         ],
       },
       {
         heading: "Status",
         body: [
-          "Under active development, not yet deployed to production. The live demo is seeded with fictional job listings, companies, and accounts for evaluation only — real data has never touched it.",
+          "Under active development, not yet deployed to production. The live demo is seeded with fictional job listings, companies, and accounts for evaluation only. Real data has never touched it.",
         ],
       },
     ],
@@ -280,7 +280,6 @@ export const projects: Project[] = [
       aspect: "16/9",
     },
     gallery: [
-      { kind: "screenshot", alt: "Startup application review workflow", aspect: "4/3" },
       { kind: "architecture", src: "/aic-erp-gallery-2.svg", alt: "AIC ERP RBAC and module architecture", aspect: "4/3" },
     ],
     links: [
@@ -446,18 +445,11 @@ export const projects: Project[] = [
     featured: true,
     status: "Completed",
     cover: {
-      kind: "product",
-      alt: "Last-Mile Delivery Tracker customer app showing live delivery tracking",
+      kind: "screenshot",
+      src: "/last-mile-delivery-tracker-gallery-1.png",
+      alt: "Admin dashboard with zone and rate card management",
       aspect: "16/9",
     },
-    gallery: [
-      {
-        kind: "screenshot",
-        src: "/last-mile-delivery-tracker-gallery-1.png",
-        alt: "Admin dashboard with zone and rate card management",
-        aspect: "4/3",
-      },
-    ],
     links: [
       { label: "Repository", href: "https://github.com/uthrahh/Last-Mile-Delivery-Tracker", kind: "repo" },
     ],
@@ -731,15 +723,15 @@ export const projects: Project[] = [
       {
         heading: "Architecture",
         body: [
-          "Deployed as two separate Databricks Apps in the same workspace: a Next.js 16 / React 19 / TypeScript frontend, and a purpose-built FastAPI backend that talks to Databricks through the official SDK — a real workspace, not a mocked or simulated data source.",
-          "Since Databricks Apps reject anonymous cross-app requests, the frontend's own server runs a proxy route that exchanges a service-principal credential for a short-lived OAuth token and re-forwards each request to the backend with it attached — the browser itself never holds or sends any Databricks credential, only its own Databricks session cookie. The same code also runs fully locally (frontend and backend both on localhost, the backend authenticating with a personal access token) and can deploy identically to Vercel using the same proxy mechanism.",
+          "Deployed as two separate Databricks Apps in the same workspace: a Next.js 16 / React 19 / TypeScript frontend, and a purpose-built FastAPI backend that talks to Databricks through the official SDK, on a real workspace, not a mocked or simulated data source.",
+          "Since Databricks Apps reject anonymous cross-app requests, the frontend's own server runs a proxy route that exchanges a service-principal credential for a short-lived OAuth token and re-forwards each request to the backend with it attached. The browser itself never holds or sends any Databricks credential, only its own Databricks session cookie. The same code also runs fully locally (frontend and backend both on localhost, the backend authenticating with a personal access token) and can deploy identically to Vercel using the same proxy mechanism.",
         ],
       },
       {
         heading: "What's built and verified working",
         body: [
           "Live pipeline monitoring pulls real job and run data from the Databricks Jobs API for 5 real jobs: job lists, run history, and KPIs (execution counts, success rate, durations) computed from actual runs, not sample data.",
-          "A working incident-management loop backed by a real Delta table the backend owns: on every read, recent job-run history is scanned and any newly failed run is inserted as an incident automatically; a human approves or rejects it; approving triggers an actual Databricks job rerun via the Jobs API; and the frontend polls the incident every 1.5 seconds while the backend checks that specific rerun's real status until it reaches success or failure, then updates the record accordingly. This full lifecycle — a real failure detected, approved, rerun by Databricks, and auto-resolved — was run end-to-end against a live workspace.",
+          "A working incident-management loop backed by a real Delta table the backend owns: on every read, recent job-run history is scanned and any newly failed run is inserted as an incident automatically; a human approves or rejects it; approving triggers an actual Databricks job rerun via the Jobs API; and the frontend polls the incident every 1.5 seconds while the backend checks that specific rerun's real status until it reaches success or failure, then updates the record accordingly. This full lifecycle (a real failure detected, approved, rerun by Databricks, and auto-resolved) was run end-to-end against a live workspace.",
         ],
       },
       {
@@ -751,7 +743,7 @@ export const projects: Project[] = [
       {
         heading: "Scope, honestly stated",
         body: [
-          "This is governed, automated pipeline monitoring and remediation, not an AI-agent system: there's no LLM or agent performing investigation or diagnosis today, by deliberate choice, to keep the backend minimal and everything provably real rather than a fabricated AI narrative — the UI's investigation/data-quality/SLA/recommendation fields are always empty for live incidents and those stages are skipped rather than faked as complete. A multi-agent/LLM investigation layer is designed and documented but not built.",
+          "This is governed, automated pipeline monitoring and remediation, not an AI-agent system: there's no LLM or agent performing investigation or diagnosis today, by deliberate choice, to keep the backend minimal and everything provably real rather than a fabricated AI narrative. The UI's investigation/data-quality/SLA/recommendation fields are always empty for live incidents and those stages are skipped rather than faked as complete. A multi-agent/LLM investigation layer is designed and documented but not built.",
         ],
       },
       {

@@ -155,6 +155,8 @@ body {
   --border: rgba(255, 255, 255, 0.16);
   --border-strong: rgba(255, 255, 255, 0.32);
   --accent-soft: rgba(255, 106, 19, 0.2);
+  --accent-strong: #ff8a3d;
+  --focus-ring: #ffb547;
 }
 
 /* Restrained glass surface: a subtle bordered, blurred layer — used
@@ -333,51 +335,8 @@ body {
 }
 
 /* ==========================================================================
-   "Two sides" scroll story: loader, pinned hero, horizontal strips, belt.
+   "Two sides" scroll story: pinned hero, horizontal strips, belt.
    ========================================================================== */
-
-/* intro loader: pure CSS so it can never get stuck waiting on hydration */
-.loader {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: #f4f1ea;
-  pointer-events: none;
-  animation: loader-out 1.1s var(--ease) forwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  .loader {
-    display: none;
-  }
-}
-@keyframes loader-out {
-  0%,
-  72% {
-    opacity: 1;
-    visibility: visible;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-.loader__mark {
-  animation: loader-pop 0.7s var(--ease) both;
-}
-@keyframes loader-pop {
-  from {
-    transform: scale(0.55) rotate(-14deg);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
 
 /* hero: pinned and scroll-driven on desktop, a static stack elsewhere */
 .story-pinned {
@@ -557,87 +516,6 @@ body {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-/* custom cursor (see Cursor.tsx) */
-html.has-cursor,
-html.has-cursor * {
-  cursor: none !important;
-}
-.cursor {
-  position: fixed;
-  inset: 0;
-  z-index: 95;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.cursor.is-on {
-  opacity: 1;
-}
-.cursor__trail {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.cursor__ringwrap {
-  position: absolute;
-  left: 0;
-  top: 0;
-  will-change: transform;
-}
-.cursor__ring {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
-  border: 1.5px solid rgba(255, 106, 19, 0.6);
-  border-radius: 50%;
-  transition:
-    width 0.3s var(--ease),
-    height 0.3s var(--ease),
-    margin 0.3s var(--ease),
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.2s ease;
-}
-.cursor__ring.is-hover {
-  width: 60px;
-  height: 60px;
-  margin: -30px 0 0 -30px;
-  background: rgba(255, 106, 19, 0.16);
-  border-color: rgba(255, 106, 19, 0.9);
-}
-.cursor__ring.has-label {
-  width: 88px;
-  height: 88px;
-  margin: -44px 0 0 -44px;
-  background: rgba(255, 106, 19, 0.95);
-  border-color: transparent;
-}
-.cursor__ring.is-down {
-  transform: scale(0.82);
-}
-.cursor__label {
-  font-family: var(--font-jetbrains), monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #16130f;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-.cursor__ring.has-label .cursor__label {
-  opacity: 1;
-}
-@media (hover: none), (pointer: coarse) {
-  .cursor {
-    display: none;
   }
 }
 
@@ -871,18 +749,6 @@ body::after {
   50% {
     transform: translateY(-10px);
   }
-}
-
-/* kinetic marquee (see Marquee.tsx) */
-.marquee-word {
-  color: var(--ink);
-}
-.marquee-word--outline {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--ink);
-}
-.night .marquee-word--outline {
-  -webkit-text-stroke-color: #f4f1ea;
 }
 
 /* masked heading reveal: lines rise out of a clip */

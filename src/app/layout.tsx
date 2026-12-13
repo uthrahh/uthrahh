@@ -8,7 +8,6 @@ import { ProjectModalProvider } from "@/components/ProjectModalProvider";
 import { ResumeModalProvider } from "@/components/ResumeModalProvider";
 import { SmoothScroll } from "@/components/story/SmoothScroll";
 import { StoryChrome } from "@/components/story/StoryChrome";
-import { Cursor } from "@/components/story/Cursor";
 import { site } from "@/lib/data/site";
 import { siteUrl } from "@/lib/siteUrl";
 
@@ -76,14 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ProjectModalProvider>
             <CommandPaletteProvider>
               <RevealObserver />
-              <SmoothScroll
-                chrome={
-                  <>
-                    <StoryChrome />
-                    <Cursor />
-                  </>
-                }
-              >
+              <SmoothScroll chrome={<StoryChrome />}>
                 <main>{children}</main>
                 <div className="night bg-paper">
                   <Footer />

@@ -25,17 +25,23 @@ export function getScrollY() {
 /** Event Missions listens for: open the "build something" choice. */
 export const OPEN_BUILD = "missions:build";
 
-/** Take a would-be client straight to the project choice in Work with me, already open. */
-export function openBuildBrief() {
+/**
+ * Take a would-be client straight to the project choice in Work with me, already open.
+ * `what` pre-picks "What should I build?" in the brief (one of BUILD.what).
+ */
+export function openBuildBrief(what?: string) {
   const section = document.getElementById("missions");
   const wasOpen = section?.dataset.open === "build";
-  window.dispatchEvent(new Event(OPEN_BUILD));
+  // Used directly as an onClick handler too, so ignore anything that isn't a string.
+  window.dispatchEvent(new CustomEvent(OPEN_BUILD, { detail: typeof what === "string" ? what : undefined }));
   let done = false;
   const go = () => {
     if (done) return;
     done = true;
     ScrollTrigger.removeEventListener("refresh", afterRefresh);
-    scrollToId("missions", 72);
+    // with a preset, go straight to the form; otherwise to the choices
+    if (typeof what === "string") scrollToId("brief", 96);
+    else scrollToId("missions", 72);
   };
   // Opening the panel makes the page taller, and the ScrollTrigger refresh that
   // follows cancels any smooth scroll already under way, so wait for it.

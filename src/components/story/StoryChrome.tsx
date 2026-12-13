@@ -9,7 +9,7 @@ import { useScrollReady } from "./SmoothScroll";
 import { useCommandPalette } from "@/components/CommandPalette";
 import { useResumeModal } from "@/components/ResumeModalProvider";
 import { SearchIcon } from "@/components/icons";
-import { getScrollY, scrollToId } from "@/lib/scroll";
+import { getScrollY, openBuildBrief, scrollToId } from "@/lib/scroll";
 import { site } from "@/lib/data/site";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -77,6 +77,7 @@ export function StoryChrome() {
   const router = useRouter();
   const onHome = pathname === "/";
   const goTo = (id: string) => (onHome ? scrollToId(id) : router.push(`/#${id}`));
+  const workWithMe = () => (onHome ? openBuildBrief() : router.push("/#missions"));
 
   const bar = useRef<HTMLDivElement>(null);
 
@@ -102,10 +103,6 @@ export function StoryChrome() {
   return (
     <>
       <div ref={bar} className="scroll-progress" aria-hidden="true" />
-      <div className="loader" aria-hidden="true">
-        <CatMark className="loader__mark h-20 w-20" />
-        <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.3em] text-[#16130f]">git checkout both-sides</p>
-      </div>
 
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between px-[var(--gut)] pt-4">
         <button
@@ -117,7 +114,7 @@ export function StoryChrome() {
           <CatMark className="h-9 w-9" />
           <span className="text-left leading-none">
             <span className="block text-[15px] font-black uppercase tracking-tight text-[#16130f]">Uthrah</span>
-            <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.2em] text-[#6f685d]">data × app</span>
+            <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.2em] text-[#6f685d]">Apps + data</span>
           </span>
         </button>
 
@@ -127,15 +124,15 @@ export function StoryChrome() {
         >
           <ul className="hidden items-center md:flex">
             {[
-              { id: "home", label: "Index", idx: 0 },
-              { id: "missions", label: "Hire me", idx: 2 },
+              { id: "home", label: "Top", idx: 0 },
               { id: "projects", label: "Work", idx: 4 },
               { id: "contact", label: "Contact", idx: 8 },
+              ...(site.resumeAvailable ? [{ id: "resume", label: "Resume", idx: -1 }] : []),
             ].map((l) => (
               <li key={l.id}>
                 <button
                   type="button"
-                  onClick={() => goTo(l.id)}
+                  onClick={() => (l.id === "resume" ? openResume() : goTo(l.id))}
                   aria-current={onHome && active === l.idx ? "true" : undefined}
                   className={`rounded-full px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors hover:text-[#ff8a3d] ${
                     onHome && active === l.idx ? "text-[#ff8a3d]" : "text-[#bdb8ab]"
@@ -157,15 +154,13 @@ export function StoryChrome() {
             <span className="font-mono text-[11px] sm:hidden">Menu</span>
             <span className="hidden font-mono text-[11px] sm:inline">{isMac ? "⌘K" : "Ctrl K"}</span>
           </button>
-          {site.resumeAvailable ? (
-            <button
-              type="button"
-              onClick={openResume}
-              className="h-9 rounded-full bg-[#ff6a13] px-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#16130f] transition-colors hover:bg-[#ffb547]"
-            >
-              Resume
-            </button>
-          ) : null}
+          <button
+            type="button"
+            onClick={workWithMe}
+            className="h-9 whitespace-nowrap rounded-full bg-[#ff6a13] px-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#16130f] transition-colors hover:bg-[#ffb547]"
+          >
+            Work with me
+          </button>
         </nav>
       </header>
 

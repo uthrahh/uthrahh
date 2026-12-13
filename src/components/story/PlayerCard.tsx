@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { gsap } from "gsap";
 import { Container } from "@/components/Container";
 import { Mask } from "@/components/ui";
@@ -28,46 +28,6 @@ const SIDES = {
 } as const;
 
 type Side = keyof typeof SIDES;
-
-/** Counts up to `to` the first time it scrolls into view. */
-function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const el = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const node = el.current;
-    if (!node) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      node.textContent = `${to}${suffix}`;
-      return;
-    }
-    const state = { v: 0 };
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        gsap.to(state, {
-          v: to,
-          duration: 1.6,
-          ease: "power3.out",
-          onUpdate: () => {
-            node.textContent = `${Math.round(state.v)}${suffix}`;
-          },
-        });
-      },
-      { threshold: 0.6 }
-    );
-    io.observe(node);
-    return () => io.disconnect();
-  }, [to, suffix]);
-
-  return (
-    <span ref={el}>
-      {to}
-      {suffix}
-    </span>
-  );
-}
 
 /** Inline link to one of my products: its live site if hosted, otherwise its repo. */
 function ProductLink({ slug, children }: { slug: string; children: React.ReactNode }) {
@@ -108,10 +68,10 @@ export function PlayerCard() {
   const loadout = current.categories.flatMap((c) => skills.find((g) => g.category === c)?.skills ?? []);
 
   const stats = [
-    { to: projects.length, suffix: "", label: "Projects built" },
-    { to: experience.length, suffix: "", label: "Internships" },
-    { to: 39, suffix: "", label: "Tests in one pipeline" },
-    { to: 250, suffix: "+", label: "Club members led" },
+    { v: "140+", label: "Startups using a booking system I built" },
+    { v: String(experience.length), label: "Internships" },
+    { v: "1st / 500", label: "Teams at HackHub'25" },
+    { v: "250+", label: "Club members I lead" },
   ];
 
   return (
@@ -139,7 +99,7 @@ export function PlayerCard() {
           >
             <span aria-hidden="true" className="player-card__glare pointer-events-none absolute inset-0 z-10 rounded-[24px]" />
             <div className="flex items-center justify-between rounded-t-[24px] bg-accent px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent-ink">
-              <span>Player 1</span>
+              <span>Uthrah</span>
               <span className="flex items-center gap-2">
                 <span className="soft-pulse h-2 w-2 rounded-full bg-ink" />
                 Available for work
@@ -197,20 +157,18 @@ export function PlayerCard() {
 
             <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border-2 border-ink bg-ink sm:grid-cols-4" data-reveal="">
               {stats.map((s) => (
-                <div key={s.label} className="bg-paper-raised px-5 py-5">
-                  <dd className="text-[2.6rem] font-black leading-none tracking-tight text-ink">
-                    <CountUp to={s.to} suffix={s.suffix} />
-                  </dd>
+                <div key={s.label} className="flex flex-col-reverse justify-end bg-paper-raised px-5 py-5">
                   <dt className="mt-2 font-mono text-[10.5px] font-semibold uppercase leading-snug tracking-[0.14em] text-ink-faint">
                     {s.label}
                   </dt>
+                  <dd className="whitespace-nowrap text-[clamp(1.9rem,3vw,2.6rem)] font-black leading-none tracking-tight text-ink">{s.v}</dd>
                 </div>
               ))}
             </dl>
 
             <div className="mt-10" data-reveal="">
               <div className="flex flex-wrap items-center gap-4">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-ink-faint">Loadout</p>
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-ink-faint">Stack</p>
                 <div role="tablist" aria-label="Choose a side" className="inline-flex rounded-full border-2 border-ink p-1">
                   {(Object.keys(SIDES) as Side[]).map((k) => (
                     <button

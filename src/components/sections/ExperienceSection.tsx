@@ -11,7 +11,7 @@ export function ExperienceSection() {
   return (
     <Section id="experience">
       <Container>
-        <SectionHeading index="06" title="Experience" caption="where I've shipped" />
+        <SectionHeading index="06" title="Experience" caption="Internships" />
 
         <div className="relative mt-12">
           {/* timeline rail, aligned with the centre of the org marks */}

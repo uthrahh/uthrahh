@@ -110,8 +110,7 @@ export function Finale() {
           <div data-reveal="" className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={openBuildBrief}
-              data-magnetic=""
+              onClick={() => openBuildBrief()}
               className="inline-flex min-h-14 items-center gap-2 rounded-full bg-accent px-9 text-sm font-black uppercase tracking-wider text-accent-ink transition-transform hover:-translate-y-0.5"
             >
               Start a project

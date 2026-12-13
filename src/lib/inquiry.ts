@@ -46,6 +46,31 @@ export const BUILD = {
   after: ["Just the build", "Build + a month of fixes", "Ongoing maintenance", "Not sure yet"],
 } as const;
 
+/**
+ * For each feature in the brief, up to three past projects (slugs in
+ * src/lib/data/projects.ts) whose write-up shows it working. Only add a slug
+ * when that project's own text says it has the feature. Features left out
+ * (Payments, Email / WhatsApp notifications) have no shipped project showing them yet.
+ */
+export const FEATURE_PROOF: Partial<Record<(typeof BUILD.features)[number], string[]>> = {
+  // Abov: four roles on Auth.js; ERP: RBAC across five roles; Last-Mile: Customer / Agent / Admin
+  "Logins & user roles": ["abov-hr", "aic-erp", "last-mile-delivery-tracker"],
+  // Facility Booking: admin CRUD and approval dashboard; Last-Mile: admin rate cards; ERP: Administrator role
+  "Admin panel": ["aic-facility-booking", "last-mile-delivery-tracker", "aic-erp"],
+  // Both: booking with conflict checks and calendar views
+  "Booking & calendar": ["aic-facility-booking", "aic-erp"],
+  // ERP: Excel import; Facility Booking: bulk CSV import
+  "File uploads": ["aic-erp", "aic-facility-booking"],
+  // Worklog agent: exportable Excel/PDF reports
+  "Reports & exports (PDF / Excel)": ["aic-worklog-automation"],
+  // Power BI dashboards; Sentinel's monitoring KPIs; worklog daily dashboard
+  "Charts & dashboards": ["reckitt-sales-analytics-pipeline", "data-pipeline-sentinel", "aic-worklog-automation"],
+  // Databricks Jobs API; OpenAI / Gemini APIs
+  "Third-party API integration": ["data-pipeline-sentinel", "aic-worklog-automation"],
+  // LLM extraction; AutCore's speech, vision and conversational screening
+  "AI / LLM features": ["aic-worklog-automation", "autcore"],
+};
+
 export const HIRE = {
   type: ["Full-time", "Internship", "Contract / part-time"],
   focus: ["Data engineering", "Software engineering (backend / full-stack)", "Analytics / BI", "AI / ML"],

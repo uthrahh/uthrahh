@@ -86,11 +86,41 @@ const HIRE_PROOF = [
   "Chairperson of a 250+ member tech club, and 1st of 500 teams at HackHub'25.",
 ];
 
-const STEPS = [
+// The requirements doc already linked from the EV Fleet project in projects.ts.
+const SCOPE_DOC = "https://github.com/uthrahh/EV-Fleet-Lakehouse-Platform/blob/main/project_requirements.md";
+
+const STEPS: { n: string; title: string; text: string; link?: { label: string; href: string } }[] = [
   { n: "1", title: "Send a brief", text: "A few taps below: what you need, when, and a rough budget." },
-  { n: "2", title: "Get a scoped plan", text: "I reply with questions, what I'd build, and an estimate." },
+  {
+    n: "2",
+    title: "Get a scoped plan",
+    text: "I reply with questions, what I'd build, and an estimate.",
+    link: { label: "A requirements doc I wrote", href: SCOPE_DOC },
+  },
   { n: "3", title: "Built in small steps", text: "Tested pieces, handed over with the code and docs." },
 ];
+
+const chennaiTime = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
+
+/** Current time in Chennai. Empty on the server and first paint, so it can't mismatch on hydration. */
+function LocalTime() {
+  const [t, setT] = useState("");
+  useEffect(() => {
+    const tick = () => setT(chennaiTime.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 30_000);
+    return () => window.clearInterval(id);
+  }, []);
+  if (!t) return null;
+  return (
+    <>
+      <span aria-hidden="true" className="opacity-50">·</span>
+      <span>
+        Chennai · <time>{t}</time> IST
+      </span>
+    </>
+  );
+}
 
 export function Missions() {
   const [audience, setAudience] = useState<Audience | null>(null);
@@ -123,7 +153,11 @@ export function Missions() {
 
   // "Work with me" buttons elsewhere on the page open the project choice directly.
   useEffect(() => {
-    const open = () => setAudience("build");
+    const open = (e: Event) => {
+      setAudience("build");
+      const what = (e as CustomEvent<unknown>).detail;
+      if (typeof what === "string") setPreset(what);
+    };
     window.addEventListener(OPEN_BUILD, open);
     return () => window.removeEventListener(OPEN_BUILD, open);
   }, []);
@@ -164,6 +198,7 @@ export function Missions() {
           Available now for freelance projects
           <span aria-hidden="true" className="opacity-50">·</span>
           Full-time roles from 2027
+          <LocalTime />
         </p>
         <p className="flex items-center gap-4 font-mono text-[12px] font-semibold uppercase tracking-[0.24em] text-amber" data-reveal="">
           <span>03</span>
@@ -205,6 +240,27 @@ export function Missions() {
             {sign(audience === "hire")}
           </button>
         </div>
+
+        <ol className="mt-8 grid gap-4 md:grid-cols-3" data-reveal="">
+          {STEPS.map((s) => (
+            <li key={s.n} className="rounded-2xl border border-border-strong p-5">
+              <span className="font-mono text-[12px] font-bold text-amber">STEP {s.n}</span>
+              <p className="mt-2 text-[1.1rem] font-black uppercase tracking-tight text-ink">{s.title}</p>
+              <p className="mt-1.5 text-[0.95rem] leading-snug text-ink-muted">{s.text}</p>
+              {s.link ? (
+                <a
+                  href={s.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2.5 inline-flex items-center gap-1 font-mono text-[12px] font-bold text-accent hover:text-amber"
+                >
+                  {s.link.label}
+                  <ArrowUpRight size={12} />
+                </a>
+              ) : null}
+            </li>
+          ))}
+        </ol>
 
         <div id="mission-details">
         {audience === null ? null : audience === "build" ? (
@@ -316,23 +372,7 @@ export function Missions() {
           </div>
         )}
 
-        {audience ? (
-          <>
-        {audience === "build" ? (
-        <div className="mission-panel mt-14 grid gap-4 md:grid-cols-3">
-          {STEPS.map((s) => (
-            <div key={s.n} className="rounded-2xl border border-border-strong p-5">
-              <span className="font-mono text-[12px] font-bold text-amber">STEP {s.n}</span>
-              <p className="mt-2 text-[1.1rem] font-black uppercase tracking-tight text-ink">{s.title}</p>
-              <p className="mt-1.5 text-[0.95rem] leading-snug text-ink-muted">{s.text}</p>
-            </div>
-          ))}
-        </div>
-        ) : null}
-
-        <Brief kind={audience} onKind={setAudience} preset={preset} />
-          </>
-        ) : null}
+        {audience ? <Brief kind={audience} onKind={setAudience} preset={preset} /> : null}
         </div>
       </Container>
     </section>

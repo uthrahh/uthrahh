@@ -12,7 +12,7 @@ import { useProjectModal } from "@/components/ProjectModalProvider";
 import { ArrowUpRight } from "@/components/icons";
 import { CatMark } from "./GitCat";
 import { useScrollReady } from "./SmoothScroll";
-import { scrollToId } from "@/lib/scroll";
+import { openBuildBrief } from "@/lib/scroll";
 import { orderedProjects, shortTitle } from "@/lib/projectOrder";
 import type { Project } from "@/lib/types";
 
@@ -21,7 +21,7 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother, useGSAP);
 const PINNED = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
 
 // How much scrolling one page turn costs, in viewport heights.
-const TURN_VH = 0.3;
+const TURN_VH = 0.22;
 const PAGE_W = 480;
 const PAGE_H = 620;
 
@@ -164,15 +164,28 @@ function Info({ p, j, spread, onOpen }: { p: Project; j: number; spread: number;
           </li>
         ))}
       </ul>
-      <button
-        type="button"
-        onClick={onOpen}
-        data-cursor="Open"
-        data-magnetic=""
-        className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#ff6a13] px-6 text-[12px] font-black uppercase tracking-[0.12em] text-[#16130f] transition-colors hover:bg-[#16130f] hover:text-[#f4f1ea]"
-      >
-        Read the case study <ArrowUpRight size={14} />
-      </button>
+      <div className="mt-auto flex flex-wrap items-center gap-2.5">
+        <button
+          type="button"
+          onClick={onOpen}
+          data-cursor="Open"
+          data-magnetic=""
+          className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-[#ff6a13] px-6 text-[12px] font-black uppercase tracking-[0.12em] text-[#16130f] transition-colors hover:bg-[#16130f] hover:text-[#f4f1ea]"
+        >
+          Read the case study <ArrowUpRight size={14} />
+        </button>
+        {p.websiteUrl ? (
+          <a
+            href={p.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="Open"
+            className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border-2 border-[#16130f] px-5 text-[12px] font-black uppercase tracking-[0.12em] text-[#16130f] transition-colors hover:border-[#ff6a13] hover:text-[#c2450a]"
+          >
+            Try it live <ArrowUpRight size={14} />
+          </a>
+        ) : null}
+      </div>
       <Folio n={spread * 2} side="l" />
     </div>
   );
@@ -234,7 +247,7 @@ function Closing() {
         </Link>
         <button
           type="button"
-          onClick={() => scrollToId("missions")}
+          onClick={() => openBuildBrief()}
           data-cursor="Go"
           className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-[#16130f] px-6 text-[12px] font-black uppercase tracking-[0.12em] text-[#16130f] transition-colors hover:border-[#ff6a13] hover:text-[#c2450a]"
         >
@@ -427,10 +440,17 @@ export function Book() {
           ref={hint}
           className="pointer-events-none absolute inset-x-0 bottom-[7vh] z-10 flex items-center justify-center gap-3 font-mono text-[12px] font-semibold uppercase tracking-[0.22em] text-[#16130f] transition-opacity duration-300"
         >
-          <span className="h-px w-10 bg-[#ff6a13]" /> Scroll to open the book <span aria-hidden="true">↓</span>
+          <span className="h-px w-10 bg-[#ff6a13]" /> {N} projects inside
         </p>
 
         <div className="absolute bottom-5 right-[var(--gut)] z-20 flex items-center gap-3">
+          <Link
+            href="/work"
+            data-cursor="Go"
+            className="mr-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#16130f]/70 transition-colors hover:text-[#c2450a]"
+          >
+            All as a list
+          </Link>
           <button
             type="button"
             onClick={skip}

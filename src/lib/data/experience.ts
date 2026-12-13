@@ -179,7 +179,7 @@ export const experience: ExperienceItem[] = [
     start: "May 2026",
     end: "June 2026",
     summary:
-      "Worked as a Software Development Engineer Intern at AIC-CIIC, building a Django-based ERP platform, a FastAPI-based workflow automation system, and a Django/PostgreSQL facility booking platform end to end — covering database architecture, REST APIs and integrations, authentication and role-based access, and testing, debugging, and deployment.",
+      "Worked as a Software Development Engineer Intern at AIC-CIIC, building a Django-based ERP platform, a FastAPI-based workflow automation system, and a Django/PostgreSQL facility booking platform end to end, covering database architecture, REST APIs and integrations, authentication and role-based access, and testing, debugging, and deployment.",
     highlightGroups: [
       {
         label: "Delivered",

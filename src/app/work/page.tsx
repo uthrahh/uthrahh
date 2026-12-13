@@ -6,9 +6,9 @@ import { projects } from "@/lib/data/projects";
 
 export const metadata: Metadata = {
   title: "All projects",
-  description: "Every case study, from client apps and full-stack products to data pipelines and lakehouses.",
+  description: "Every project, from web apps and automation to data pipelines, with what shipped and what is still in progress.",
   alternates: { canonical: "/work" },
-  openGraph: { url: "/work", title: "All projects · Pavithra Uthrah R. K.", description: "Every case study, from client apps and full-stack products to data pipelines and lakehouses." },
+  openGraph: { url: "/work", title: "All projects · Pavithra Uthrah R. K.", description: "Every project, from web apps and automation to data pipelines, with what shipped and what is still in progress." },
 };
 
 export default function WorkPage() {
@@ -25,13 +25,12 @@ export default function WorkPage() {
         <span className="text-ink">All projects</span>
       </p>
       <h1 className="mt-5 text-[clamp(2.4rem,7vw,5.2rem)] font-black uppercase leading-[0.95] tracking-tight text-ink">
-        {projects.length} case studies,
+        {projects.length} projects,
         <br />
-        <span className="text-accent-strong">start to finish.</span>
+        <span className="text-accent-strong">apps first.</span>
       </h1>
       <p className="mt-5 max-w-xl text-ink-muted">
-        Pipelines, lakehouses and full-stack products. Open any card for the problem, the architecture and what actually
-        shipped.
+        Web apps, automation and data pipelines. Each one says what shipped and what is still in progress.
       </p>
       <div className="mt-12">
         <WorkIndex />

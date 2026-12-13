@@ -1,7 +1,6 @@
 import { Story } from "@/components/story/Story";
 import { Book } from "@/components/story/Book";
 import { SkillsLamp } from "@/components/story/SkillsLamp";
-import { Marquee } from "@/components/story/Marquee";
 import { Manifesto } from "@/components/story/Manifesto";
 import { PlayerCard } from "@/components/story/PlayerCard";
 import { Missions } from "@/components/story/Missions";
@@ -43,14 +42,12 @@ export default function Home() {
       <Story />
       <PlayerCard />
       <Missions />
-      <Marquee words={["Data", "Apps", "Pipelines", "Products"]} />
       <SkillsLamp />
       <Book />
       <ExperienceSection />
       <EducationSection />
       <Manifesto />
       <InterestsSection />
-      <Marquee words={["Let's build", "Data", "Apps", "Ship it"]} tone="night" reverse />
       <Finale />
     </>
   );
