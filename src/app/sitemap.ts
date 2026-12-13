@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/lib/data/site";
+import { siteUrl } from "@/lib/siteUrl";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = site.domain || site.siteUrlFallback;
+  const base = siteUrl;
 
   return ["", "/work", "/privacy", "/terms"].map((path) => ({
     url: `${base}${path}`,
-    lastModified: new Date(),
   }));
 }

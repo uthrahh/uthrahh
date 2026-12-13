@@ -1,9 +1,9 @@
 export const site = {
   name: "Pavithra Uthrah R. K.",
-  title: "Data Engineer · Freelance Software Developer",
-  tagline: "I engineer data pipelines you can trust, and build the applications people use on top of them.",
+  title: "Freelance App Developer · Data Engineer",
+  tagline: "I build the applications people use, and the data pipelines underneath them that you can trust.",
   positioning:
-    "Professional Data Engineer and freelance software and application developer (CSE, VIT, May 2027). I engineer tested, observable data pipelines on PySpark, Databricks, Delta Lake and SQL, and build the apps on top: Next.js, React, Django and FastAPI.",
+    "Freelance application developer and professional data engineer (CSE, VIT, May 2027). I build web apps with Next.js, React, Django and FastAPI, and the tested, observable data pipelines behind them on PySpark, Databricks, Delta Lake and SQL.",
   email: "uthrahrk@gmail.com",
   github: "https://github.com/uthrahh",
   linkedin: "https://www.linkedin.com/in/uthrah-rk",
@@ -13,6 +13,6 @@ export const site = {
   resumeVariants: [
     { short: "DE", role: "Data Engineering", url: "/PavithraUthrah_Resume.pdf" },
   ],
-  domain: "", // set once a custom domain exists; falls back to the deploy URL
-  siteUrlFallback: "https://my-portfolio.vercel.app",
+  domain: "", // set to "https://yourdomain.com" once a custom domain exists
+  siteUrlFallback: "https://uthrahrk.vercel.app",
 };

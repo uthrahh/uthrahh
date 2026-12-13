@@ -158,7 +158,7 @@ body {
 }
 
 /* Restrained glass surface: a subtle bordered, blurred layer — used
-   selectively (nav, project cards, the experience barrel, skill popups)
+   selectively (nav, project cards, skill popups)
    never as the page's default look. Backdrop-blur is applied per call
    site via Tailwind's own backdrop-blur-* utility rather than baked in
    here, so blur strength can be tuned per surface. */
@@ -196,160 +196,6 @@ body {
   );
   background-blend-mode: normal;
 }
-
-/* Ambient, slow-moving technical grid used only behind the hero. */
-@keyframes grid-drift {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 64px 64px;
-  }
-}
-
-.hero-grid {
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 64px 64px;
-  opacity: 0.35;
-  animation: grid-drift 40s linear infinite;
-}
-
-:root[data-theme="dark"] .hero-grid {
-  opacity: 0.2;
-}
-
-/* Role cylinder in the hero: a genuine rotating drum, not a triangular
-   prism. Each character of the role sequence is its own thin face placed
-   with rotateY + translateZ around a shared vertical axis (see
-   RoleCylinder.tsx for the per-character transform math); with one face per
-   character the silhouette reads as a smooth curve, not a flat polygon.
-   The ring spins continuously so every role drifts through the same
-   front-facing reading position in turn, all styled identically. */
-.role-cylinder-scene {
-  overflow: hidden;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 20%,
-    black 80%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 20%,
-    black 80%,
-    transparent
-  );
-}
-
-.role-cylinder-ring {
-  position: relative;
-  height: 100%;
-  width: 100%;
-  transform-style: preserve-3d;
-  animation: role-cylinder-spin 22s linear infinite;
-  transition: opacity 0.4s ease;
-}
-
-.role-cylinder-char {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  line-height: 1.7em;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-@keyframes role-cylinder-spin {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(-360deg);
-  }
-}
-
-.role-cylinder-static {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .role-cylinder-scene {
-    display: none;
-  }
-  .role-cylinder-static {
-    display: block;
-  }
-}
-
-/* Vertical project barrel in Experience: a true 3D drum rotating around a
-   horizontal axis (rotateX), used to present several projects per role in a
-   compact, fixed-height footprint. Like the role/text cylinders above, the
-   ring itself spins continuously via a CSS keyframe animation rather than
-   being driven by discrete JS-stepped angles — each item sits at its own
-   fixed angle around the drum (see ExperienceProjectBarrel.tsx) and the
-   whole ring rotates smoothly underneath them. Perspective + translateZ
-   alone make the front-facing item read largest/clearest with no per-item
-   JS math, exactly as the horizontal cylinders rely on it for their curve.
-   `animation-play-state` toggles paused/running per instance, so any number
-   of barrels on the page animate fully independently of one another. */
-@keyframes project-barrel-spin {
-  from {
-    transform: rotateX(0deg);
-  }
-  to {
-    transform: rotateX(360deg);
-  }
-}
-
-.project-barrel-scene {
-  position: relative;
-  overflow: hidden;
-  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    black 15%,
-    black 85%,
-    transparent
-  );
-}
-
-.project-barrel-ring {
-  position: relative;
-  height: 100%;
-  width: 100%;
-  transform-style: preserve-3d;
-  animation-name: project-barrel-spin;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-.project-barrel-item {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.project-barrel-static {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-barrel-scene {
-    display: none;
-  }
-  .project-barrel-static {
-    display: block;
-  }
-}
-
 
 /* Dot-grid texture, faded with a mask so it never competes with content. */
 .dot-grid {
@@ -501,7 +347,12 @@ body {
   justify-content: center;
   background: #f4f1ea;
   pointer-events: none;
-  animation: loader-out 1.9s var(--ease) forwards;
+  animation: loader-out 1.1s var(--ease) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    display: none;
+  }
 }
 @keyframes loader-out {
   0%,
@@ -515,7 +366,7 @@ body {
   }
 }
 .loader__mark {
-  animation: loader-pop 1.1s var(--ease) both;
+  animation: loader-pop 0.7s var(--ease) both;
 }
 @keyframes loader-pop {
   from {

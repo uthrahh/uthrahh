@@ -6,6 +6,7 @@ import { site } from "@/lib/data/site";
 export const metadata: Metadata = {
   title: "Terms",
   description: "Terms of use for this site.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

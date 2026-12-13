@@ -108,7 +108,7 @@ export function PlayerCard() {
   const loadout = current.categories.flatMap((c) => skills.find((g) => g.category === c)?.skills ?? []);
 
   const stats = [
-    { to: projects.length, suffix: "", label: "Projects shipped" },
+    { to: projects.length, suffix: "", label: "Projects built" },
     { to: experience.length, suffix: "", label: "Internships" },
     { to: 39, suffix: "", label: "Tests in one pipeline" },
     { to: 250, suffix: "+", label: "Club members led" },

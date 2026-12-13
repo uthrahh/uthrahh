@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { CommandPaletteProvider } from "@/components/CommandPalette";
@@ -10,6 +10,7 @@ import { SmoothScroll } from "@/components/story/SmoothScroll";
 import { StoryChrome } from "@/components/story/StoryChrome";
 import { Cursor } from "@/components/story/Cursor";
 import { site } from "@/lib/data/site";
+import { siteUrl } from "@/lib/siteUrl";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -23,8 +24,6 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = site.domain || site.siteUrlFallback;
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -34,10 +33,14 @@ export const metadata: Metadata = {
   description: site.positioning,
   keywords: [
     "Pavithra Uthrah",
-    "Data Engineer",
-    "Data Engineering",
-    "Freelance Software Developer",
+    "Freelance App Developer",
+    "Freelance Web Developer",
     "Application Developer",
+    "Next.js",
+    "React",
+    "Django",
+    "FastAPI",
+    "Data Engineer",
     "PySpark",
     "SQL",
     "Delta Lake",
@@ -46,10 +49,10 @@ export const metadata: Metadata = {
     "VIT",
   ],
   authors: [{ name: site.name, url: site.github }],
-  alternates: { canonical: siteUrl },
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: siteUrl,
+    url: "/",
     title: `${site.name} · ${site.title}`,
     description: site.positioning,
     siteName: site.name,
@@ -59,10 +62,10 @@ export const metadata: Metadata = {
     title: `${site.name} · ${site.title}`,
     description: site.positioning,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f4f1ea",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

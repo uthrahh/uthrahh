@@ -6,7 +6,9 @@ import { projects } from "@/lib/data/projects";
 
 export const metadata: Metadata = {
   title: "All projects",
-  description: "Every case study: data pipelines, lakehouses, and full-stack products.",
+  description: "Every case study, from client apps and full-stack products to data pipelines and lakehouses.",
+  alternates: { canonical: "/work" },
+  openGraph: { url: "/work", title: "All projects · Pavithra Uthrah R. K.", description: "Every case study, from client apps and full-stack products to data pipelines and lakehouses." },
 };
 
 export default function WorkPage() {
@@ -25,7 +27,7 @@ export default function WorkPage() {
       <h1 className="mt-5 text-[clamp(2.4rem,7vw,5.2rem)] font-black uppercase leading-[0.95] tracking-tight text-ink">
         {projects.length} case studies,
         <br />
-        <span className="text-accent-strong">no filler.</span>
+        <span className="text-accent-strong">start to finish.</span>
       </h1>
       <p className="mt-5 max-w-xl text-ink-muted">
         Pipelines, lakehouses and full-stack products. Open any card for the problem, the architecture and what actually

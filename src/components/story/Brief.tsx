@@ -5,6 +5,7 @@ import { EmailCopy } from "@/components/EmailCopy";
 import { ArrowUpRight } from "@/components/icons";
 import { BUILD, CONTACT, HIRE, type InquiryKind } from "@/lib/inquiry";
 import { site } from "@/lib/data/site";
+import { scrollToId } from "@/lib/scroll";
 
 type Status = { state: "idle" | "sending" | "sent" } | { state: "error"; message: string };
 
@@ -185,6 +186,7 @@ export const Brief = forwardRef<HTMLFormElement, Props>(function Brief({ kind, o
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && data.ok) {
         setStatus({ state: "sent" });
+        window.setTimeout(() => scrollToId("brief", 96), 60);
         return;
       }
       const friendly = data.error && data.error !== "not_configured" && data.error !== "send_failed" ? data.error : "";
@@ -196,14 +198,22 @@ export const Brief = forwardRef<HTMLFormElement, Props>(function Brief({ kind, o
 
   if (status.state === "sent") {
     return (
-      <div id="brief" className="mission-panel mt-14 rounded-3xl border-2 border-accent bg-paper-raised p-8 text-center sm:p-12" role="status">
+      <div id="brief" className="mission-panel mt-14 scroll-mt-24 rounded-3xl border-2 border-accent bg-paper-raised p-8 text-center sm:p-12" role="status">
         <p className="font-mono text-[12px] font-bold uppercase tracking-[0.22em] text-amber">Brief sent</p>
         <p className="mt-4 text-[clamp(1.6rem,3vw,2.4rem)] font-black uppercase leading-none tracking-tight text-ink">
           Thanks, {f.name.split(" ")[0]}.
         </p>
         <p className="mx-auto mt-4 max-w-md text-ink-muted">
-          It&apos;s in my inbox. I&apos;ll reply to <span className="font-semibold text-ink">{f.email}</span> with questions and next
-          steps.
+          It&apos;s in my inbox.{" "}
+          {f.contact === "Phone / WhatsApp" && f.phone ? (
+            <>
+              I&apos;ll get back to you on <span className="font-semibold text-ink">{f.phone}</span> with questions and next steps.
+            </>
+          ) : (
+            <>
+              I&apos;ll reply to <span className="font-semibold text-ink">{f.email}</span> with questions and next steps.
+            </>
+          )}
         </p>
         <button
           type="button"

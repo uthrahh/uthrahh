@@ -7,6 +7,7 @@ import { EmailCopy } from "@/components/EmailCopy";
 import { useResumeModal } from "@/components/ResumeModalProvider";
 import { ArrowUpRight, GITHUB_MARK_PATH, GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { site } from "@/lib/data/site";
+import { openBuildBrief } from "@/lib/scroll";
 
 /** The cat signal: a beam of orange light with the GitHub cat at its source. */
 function Signal() {
@@ -83,7 +84,7 @@ export function Finale() {
         <Signal />
         <Container className="relative">
           <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.24em] text-amber" data-reveal="">
-            06 · Contact
+            09 · Contact
           </p>
           <h2
             data-mask=""
@@ -102,19 +103,20 @@ export function Finale() {
             <span className="text-amber">Data</span>
           </div>
           <p data-reveal="" className="mx-auto mt-8 max-w-xl text-[1.05rem] leading-relaxed text-ink-muted">
-            Open to Data Engineer roles starting 2027, and to freelance application projects in the meantime. A pipeline
-            problem worth a second pair of eyes is welcome too.
+            Taking on freelance app projects now, and open to Data Engineer roles from 2027. A pipeline problem worth a
+            second pair of eyes is welcome too.
           </p>
 
           <div data-reveal="" className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={`mailto:${site.email}`}
+            <button
+              type="button"
+              onClick={openBuildBrief}
               data-magnetic=""
               className="inline-flex min-h-14 items-center gap-2 rounded-full bg-accent px-9 text-sm font-black uppercase tracking-wider text-accent-ink transition-transform hover:-translate-y-0.5"
             >
               Start a project
               <ArrowUpRight size={16} />
-            </a>
+            </button>
             {site.resumeAvailable ? (
               <button
                 type="button"

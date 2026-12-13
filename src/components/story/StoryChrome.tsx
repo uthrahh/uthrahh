@@ -21,7 +21,9 @@ const CHAPTERS = [
   { id: "skills", n: "04", label: "Skills" },
   { id: "projects", n: "05", label: "Projects" },
   { id: "experience", n: "06", label: "Experience" },
-  { id: "contact", n: "07", label: "Contact" },
+  { id: "education", n: "07", label: "Education" },
+  { id: "about", n: "08", label: "Beyond the pipeline" },
+  { id: "contact", n: "09", label: "Contact" },
 ] as const;
 
 function useChapter(ready: boolean) {
@@ -128,7 +130,7 @@ export function StoryChrome() {
               { id: "home", label: "Index", idx: 0 },
               { id: "missions", label: "Hire me", idx: 2 },
               { id: "projects", label: "Work", idx: 4 },
-              { id: "contact", label: "Contact", idx: 6 },
+              { id: "contact", label: "Contact", idx: 8 },
             ].map((l) => (
               <li key={l.id}>
                 <button

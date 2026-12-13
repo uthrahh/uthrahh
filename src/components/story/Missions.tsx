@@ -11,7 +11,7 @@ import { ArrowUpRight, FileIcon } from "@/components/icons";
 import { getProject } from "@/lib/data/projects";
 import { site } from "@/lib/data/site";
 import { shortTitle } from "@/lib/projectOrder";
-import { scrollToId } from "@/lib/scroll";
+import { OPEN_BUILD, scrollToId } from "@/lib/scroll";
 import { Brief } from "./Brief";
 
 type Audience = "hire" | "build";
@@ -25,6 +25,32 @@ const SERVICE_WHAT: Record<string, string> = {
 };
 
 const SERVICES = [
+  {
+    id: "apps",
+    title: "Web apps & internal tools",
+    outcome: "A working product, from the database to the screen.",
+    gets: [
+      "A full-stack app with logins and roles, deployed and handed over",
+      "Clean, documented code you can keep building on",
+      "The boring parts done properly: validation, permissions, backups",
+    ],
+    fit: "You need a tool, portal or MVP built, and you don't have a developer on hand.",
+    stack: ["Next.js", "React", "Django", "FastAPI", "PostgreSQL"],
+    proof: ["abov-hr", "women360", "aic-erp", "aic-facility-booking"],
+  },
+  {
+    id: "automation",
+    title: "Automation & AI",
+    outcome: "Manual, repetitive work replaced by something that does it for you.",
+    gets: [
+      "A script or service that reads messages, files or forms for you",
+      "LLM extraction with a rule-based fallback when the model is unsure",
+      "Daily reports or exports in the format you already use",
+    ],
+    fit: "Someone on your team copies information from one place to another every day.",
+    stack: ["Python", "FastAPI", "OpenAI / Gemini APIs", "LLM prompt engineering"],
+    proof: ["aic-worklog-automation", "autcore"],
+  },
   {
     id: "pipelines",
     title: "Data pipelines",
@@ -50,32 +76,6 @@ const SERVICES = [
     fit: "People are rebuilding the same report by hand every month.",
     stack: ["Power BI", "DAX", "SQL", "Star schema / dimensional modeling"],
     proof: ["reckitt-sales-analytics-pipeline"],
-  },
-  {
-    id: "apps",
-    title: "Web apps & internal tools",
-    outcome: "A working product, from the database to the screen.",
-    gets: [
-      "A full-stack app with logins and roles, deployed and handed over",
-      "Clean, documented code you can keep building on",
-      "The boring parts done properly: validation, permissions, backups",
-    ],
-    fit: "You need a tool, portal or MVP built, and you don't have a developer on hand.",
-    stack: ["Next.js", "React", "Django", "FastAPI", "PostgreSQL"],
-    proof: ["abov-hr", "women360", "task-goal-tracker", "last-mile-delivery-tracker"],
-  },
-  {
-    id: "automation",
-    title: "Automation & AI",
-    outcome: "Manual, repetitive work replaced by something that does it for you.",
-    gets: [
-      "A script or service that reads messages, files or forms for you",
-      "LLM extraction with a rule-based fallback when the model is unsure",
-      "Daily reports or exports in the format you already use",
-    ],
-    fit: "Someone on your team copies information from one place to another every day.",
-    stack: ["Python", "FastAPI", "OpenAI / Gemini APIs", "LLM prompt engineering"],
-    proof: ["aic-worklog-automation", "autcore"],
   },
 ] as const;
 
@@ -121,6 +121,13 @@ export function Missions() {
     };
   }, []);
 
+  // "Work with me" buttons elsewhere on the page open the project choice directly.
+  useEffect(() => {
+    const open = () => setAudience("build");
+    window.addEventListener(OPEN_BUILD, open);
+    return () => window.removeEventListener(OPEN_BUILD, open);
+  }, []);
+
   const toBrief = (kind: Audience, what?: string) => {
     setAudience(kind);
     if (what) setPreset(what);
@@ -146,7 +153,7 @@ export function Missions() {
   );
 
   return (
-    <section id="missions" ref={root} className="night relative bg-paper py-24 sm:py-32">
+    <section id="missions" ref={root} className="night relative bg-paper py-24 sm:py-32" data-open={audience ?? ""}>
       <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
       <Container className="relative">
         <p
@@ -311,6 +318,7 @@ export function Missions() {
 
         {audience ? (
           <>
+        {audience === "build" ? (
         <div className="mission-panel mt-14 grid gap-4 md:grid-cols-3">
           {STEPS.map((s) => (
             <div key={s.n} className="rounded-2xl border border-border-strong p-5">
@@ -320,6 +328,7 @@ export function Missions() {
             </div>
           ))}
         </div>
+        ) : null}
 
         <Brief kind={audience} onKind={setAudience} preset={preset} />
           </>

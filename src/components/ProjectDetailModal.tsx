@@ -100,9 +100,9 @@ export function ProjectDetailModal({
               </span>
             </div>
 
-            <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-[2.4rem]">
+            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-[2.4rem]">
               {project.title}
-            </h1>
+            </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-muted">
               {project.summary}
             </p>

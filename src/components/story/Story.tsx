@@ -6,8 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { GitCat } from "./GitCat";
 import { useScrollReady } from "./SmoothScroll";
-import { useResumeModal } from "@/components/ResumeModalProvider";
-import { scrollToId } from "@/lib/scroll";
+import { openBuildBrief, scrollToId } from "@/lib/scroll";
 import { site } from "@/lib/data/site";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -188,7 +187,6 @@ export function Story() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const ready = useScrollReady();
-  const openResume = useResumeModal();
 
   useEffect(() => {
     const el = stage.current;
@@ -208,13 +206,13 @@ export function Story() {
       if (!ready) return;
       const mm = gsap.matchMedia();
       mm.add(PINNED, () => {
-        gsap.set([".story__l2", ".story__l3", ".story__l4", ".story__cat", ".story__caption"], { autoAlpha: 0 });
+        gsap.set([".story__l2", ".story__l3", ".story__l4", ".story__cat"], { autoAlpha: 0 });
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: stage.current,
             start: "top top",
-            end: "+=340%",
+            end: "+=220%",
             pin: true,
             scrub: 0.7,
             anticipatePin: 1,
@@ -230,8 +228,7 @@ export function Story() {
           .fromTo(".story__cat", { autoAlpha: 0, yPercent: 24, scale: 0.92 }, { autoAlpha: 1, yPercent: 0, scale: 1, duration: 0.26 }, 0.48)
           .fromTo(".story__l3", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.58)
           .to(".story__l3", { autoAlpha: 0, y: -26, duration: 0.1 }, 0.78)
-          .fromTo(".story__l4", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.84)
-          .fromTo(".story__caption", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.1 }, 0.9);
+          .fromTo(".story__l4", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.84);
       });
       return () => mm.revert();
     },
@@ -241,7 +238,7 @@ export function Story() {
   return (
     <header id="home" ref={root} className="relative">
       <h1 className="sr-only">
-        {site.name}: professional data engineer and freelance software and application developer
+        {site.name}: freelance application developer and professional data engineer
       </h1>
 
       {/* Desktop: pinned, scroll-driven story */}
@@ -314,7 +311,7 @@ export function Story() {
 
         <div className="story__caption absolute bottom-[5%] left-1/2 z-10 -translate-x-1/2">
           <span className="whitespace-nowrap rounded-md bg-[#f4f1ea] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#16130f] shadow-[0_8px_30px_-10px_rgba(0,0,0,0.6)]">
-            Data engineer + freelance app developer
+            Freelance app developer + data engineer
           </span>
         </div>
       </div>
@@ -348,20 +345,18 @@ export function Story() {
         <div className="mt-8 flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => scrollToId("projects")}
+            onClick={openBuildBrief}
             className="inline-flex min-h-12 items-center rounded-full bg-accent px-7 text-sm font-bold uppercase tracking-wider text-accent-ink"
+          >
+            Work with me
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToId("projects")}
+            className="inline-flex min-h-12 items-center rounded-full border-2 border-ink px-7 text-sm font-bold uppercase tracking-wider text-ink"
           >
             See the work
           </button>
-          {site.resumeAvailable ? (
-            <button
-              type="button"
-              onClick={openResume}
-              className="inline-flex min-h-12 items-center rounded-full border-2 border-ink px-7 text-sm font-bold uppercase tracking-wider text-ink"
-            >
-              Resume
-            </button>
-          ) : null}
         </div>
       </div>
     </header>

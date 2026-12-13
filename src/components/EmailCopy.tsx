@@ -19,7 +19,8 @@ export function EmailCopy({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard API unavailable; the mailto fallback still works.
+      // Clipboard blocked or unavailable: open the mail app instead.
+      window.location.href = `mailto:${email}`;
     }
   }
 

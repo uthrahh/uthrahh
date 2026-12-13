@@ -11,13 +11,13 @@ export default function NotFound() {
         This page doesn&apos;t exist.
       </h1>
       <p className="mt-4 max-w-md text-base text-ink-muted">
-        The link might be outdated, or the page moved. Try the projects page
+        The link might be outdated, or the page moved. Try all projects
         or head back home.
       </p>
       <div className="mt-8 flex gap-4">
         <ButtonLink href="/">Home</ButtonLink>
-        <ButtonLink href="/projects" variant="secondary">
-          Projects
+        <ButtonLink href="/work" variant="secondary">
+          All projects
         </ButtonLink>
       </div>
     </Container>

@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/data/site";
+import { siteHost } from "@/lib/siteUrl";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -29,9 +30,9 @@ export default function OGImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", fontSize: 26, letterSpacing: 4, fontWeight: 700 }}>
-            <span style={{ display: "flex", color: "#16130f" }}>DATA ENGINEER</span>
+            <span style={{ display: "flex", color: "#16130f" }}>FREELANCE APP DEVELOPER</span>
             <span style={{ display: "flex", color: "#ff6a13", margin: "0 18px" }}>+</span>
-            <span style={{ display: "flex", color: "#ffb547" }}>FREELANCE APP DEVELOPER</span>
+            <span style={{ display: "flex", color: "#ffb547" }}>DATA ENGINEER</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: 88, color: "#16130f", fontWeight: 900, letterSpacing: -3, textTransform: "uppercase" }}>
@@ -44,8 +45,8 @@ export default function OGImage() {
             </div>
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24, color: "#8d96a6" }}>
-            <span style={{ display: "flex", color: "#6f685d" }}>PySpark · Databricks · Delta Lake</span>
-            <span style={{ display: "flex", color: "#ff8a3d", fontWeight: 700 }}>uthrahrk.vercel.app</span>
+            <span style={{ display: "flex", color: "#6f685d" }}>Next.js · Django · FastAPI · PySpark</span>
+            <span style={{ display: "flex", color: "#ff8a3d", fontWeight: 700 }}>{siteHost}</span>
           </div>
         </div>
       </div>
