@@ -701,7 +701,7 @@ export const projects: Project[] = [
       "OAuth 2.0 (service-principal token exchange)",
     ],
     role: "Data engineer",
-    context: "KaarTech internship proof of concept",
+    context: "Data Engineering Internship, KaarTech",
     featured: true,
     status: "Shipped internally",
     cover: {
