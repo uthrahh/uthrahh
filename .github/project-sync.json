@@ -1,0 +1,102 @@
+{
+  "Women360": {
+    "slug": "women360",
+    "readme_card": "women360",
+    "pushed_at": "2027-01-01T23:59:06Z",
+    "readme_sha": "ddba5d950a5bc34d6469c64388e385e05548240b"
+  },
+  "Chameleon": {
+    "slug": null,
+    "readme_card": null,
+    "pushed_at": "2026-12-22T13:10:11Z",
+    "readme_sha": "dbced43b4eb7e4c5a95d293cafd1c384f4f5fffe",
+    "skipped": "empty repo, title-only README"
+  },
+  "Luma": {
+    "slug": "task-goal-tracker",
+    "readme_card": "luma",
+    "pushed_at": "2026-12-19T15:57:35Z",
+    "readme_sha": "05911dd512ac7031ca3af6b8b80ec1c2a881dc37"
+  },
+  "FinOS": {
+    "slug": "finos",
+    "readme_card": null,
+    "pushed_at": "2026-12-10T11:04:21Z",
+    "readme_sha": "c330616aa43abbfeedb30befbb91a4a6ba8e73c4"
+  },
+  "shieldmm": {
+    "slug": "shieldmm",
+    "readme_card": null,
+    "pushed_at": "2026-12-05T19:05:00Z",
+    "readme_sha": "8aa9680d77330fdf533351a08532a8200fc7f9f6"
+  },
+  "Data-Pipeline-Sentinel": {
+    "slug": "data-pipeline-sentinel",
+    "readme_card": "sentinel",
+    "pushed_at": "2026-10-29T07:17:54Z",
+    "readme_sha": "ba381a7308374276d4bb7dccb2e5ea554be218d5"
+  },
+  "AIC-Enterprise-Resource-Planning": {
+    "slug": "aic-erp",
+    "readme_card": "erp",
+    "pushed_at": "2026-09-28T02:32:42Z",
+    "readme_sha": "645707093636e3a0c4313b7023d256768c5550ea"
+  },
+  "FMCG-Dashboard": {
+    "slug": "reckitt-sales-analytics-pipeline",
+    "readme_card": "fmcg",
+    "pushed_at": "2026-09-27T11:41:01Z",
+    "readme_sha": "183ca5907fed07b911a72a10ac645487f5862f3f"
+  },
+  "AI-Powered-SAP-ERP-Intelligence-Assistant": {
+    "slug": null,
+    "readme_card": null,
+    "pushed_at": "2026-09-27T11:40:05Z",
+    "readme_sha": "cfc4b28cd77e8405e70058b3d21dd46d7b151889",
+    "skipped": "PoC: synthetic data, docs and plan only; the code is unpublished"
+  },
+  "EV-Fleet-Lakehouse-Platform": {
+    "slug": "ev-fleet-lakehouse-platform",
+    "readme_card": "ev",
+    "pushed_at": "2026-09-27T11:39:24Z",
+    "readme_sha": "0c43c46985c431e5ec1d5d6f029ca9d33abc858f"
+  },
+  "AIC-Whatsapp-Automation-Platform": {
+    "slug": "aic-worklog-automation",
+    "readme_card": "whatsapp",
+    "pushed_at": "2026-09-26T21:44:01Z",
+    "readme_sha": "942e58981da0dae77c7075ba1aa7e5dd9196815a"
+  },
+  "Databricks-AIPowered-DataEngg-Assistant": {
+    "slug": null,
+    "readme_card": null,
+    "pushed_at": "2026-09-03T11:18:14Z",
+    "readme_sha": "a7a4e0fd65204224b37d91ac7713449288a35f49",
+    "skipped": "README is one line, almost no code"
+  },
+  "Last-Mile-Delivery-Tracker": {
+    "slug": "last-mile-delivery-tracker",
+    "readme_card": null,
+    "pushed_at": "2026-08-24T19:21:28Z",
+    "readme_sha": "7724114e5b445f50633b31cae7d0d70c37b61b1a"
+  },
+  "Certificate-Generator": {
+    "slug": null,
+    "readme_card": null,
+    "pushed_at": "2026-06-30T16:44:13Z",
+    "readme_sha": null,
+    "skipped": "no README"
+  },
+  "AIC-CIIC-Facility-Booking": {
+    "slug": "aic-facility-booking",
+    "readme_card": "booking",
+    "pushed_at": "2026-06-27T21:54:53Z",
+    "readme_sha": "55145d0a7c8b8517dde328e39b7f6aaead18b2fa"
+  },
+  "AbovHR": {
+    "slug": "abov-hr",
+    "readme_card": "abov",
+    "pushed_at": null,
+    "readme_sha": null
+  }
+}

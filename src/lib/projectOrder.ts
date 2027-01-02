@@ -13,7 +13,9 @@ const ORDER = [
   "reckitt-sales-analytics-pipeline", // tested PySpark ETL, 39 tests
   "aic-facility-booking", // in use by 140+ startups
   "aic-worklog-automation", // shipped internally
-  "task-goal-tracker", // Luma: live, in development
+  "finos", // live, calculation engine tested
+  "shieldmm", // completed, tested in its own simulator
+  "task-goal-tracker", // LifeOS (was Luma): in development
   "ev-fleet-lakehouse-platform", // design and build in progress
   "last-mile-delivery-tracker",
 ];

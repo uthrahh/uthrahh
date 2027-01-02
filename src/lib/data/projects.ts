@@ -301,7 +301,7 @@ export const projects: Project[] = [
       {
         heading: "Solution & architecture",
         body: [
-          "Built on Django with a PostgreSQL backend, organized into eleven Django apps by domain: accounts, applications, startups, labs, halls, mentors, mentorship, services, finance, feedback, and audit. Each module evolves independently without cross-contaminating models.",
+          "Built on Django with a PostgreSQL backend, organized into 17 Django apps by domain, including accounts, applications, startups, labs, halls, mentors, mentorship, services, finance, feedback, reports, notifications, and audit. Each module evolves independently without cross-contaminating models.",
           "Role-based access control gates every module through decorators and middleware. A permission matrix covers more than 30 resource types across four authenticated roles (view, create, edit, manage, full access), enforced consistently rather than left to ad-hoc view-level checks.",
           "The data model tracks a startup's full profile (founders, employees, financials, funding rounds, loans, IPR, bank details, social links) as normalized child tables under a single startup record. Dashboards and reports are computed dynamically from these tables instead of maintained by hand.",
         ],
@@ -318,7 +318,8 @@ export const projects: Project[] = [
         heading: "What shipped vs. what's pending",
         body: [
           "Shipped: authentication and RBAC, the public website, the full startup application workflow, startup profile management, the startup directory, laboratory and equipment management with Excel import, lab and conference hall booking with calendar views, service requests, feedback and complaints, and audit logging.",
-          "Documented as pending at handover: payment gateway integration, automated invoice generation, the quarterly financial-update reminder workflow, mentor scheduling, and the advanced analytics dashboard, captured explicitly in the handover documentation for the next contributor rather than left undocumented.",
+          "The handover documentation listed automated invoices, quarterly financial reminders, mentor scheduling, and the analytics dashboard as pending. The repository now includes all four, along with Excel and PDF reports, and a suite of 102 tests.",
+          "Still open: a real online payment provider, which needs merchant credentials. Until then payments are recorded by the administrator, and a sandbox provider exercises the full payment flow in development. Lab tariffs are placeholders until the centre sets its rates, and the system has not been load-tested.",
         ],
       },
     ],
@@ -499,7 +500,7 @@ export const projects: Project[] = [
     summary:
       "A cloud-native SaaS platform unifying menstrual, nutrition, sleep, activity, and mental-wellbeing tracking, with a dedicated Senior Mode for older adults.",
     categories: ["Full-Stack"],
-    technologies: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "Express", "PostgreSQL", "JWT", "React Router"],
+    technologies: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Express", "Prisma", "PostgreSQL", "JWT", "Vitest", "Playwright", "Capacitor"],
     role: "Sole developer",
     context: "Independent product, in development",
     featured: false,
@@ -510,8 +511,7 @@ export const projects: Project[] = [
       alt: "Women360 dashboard showing unified health and wellness tracking",
       aspect: "4/3",
     },
-    // websiteUrl: "<live site URL once hosted>" — set this and the case
-    // study picks up a "Website" link automatically, no component changes.
+    websiteUrl: "https://women-360.vercel.app",
     links: [
       { label: "Repository", href: "https://github.com/uthrahh/Women360", kind: "repo" },
     ],
@@ -527,8 +527,8 @@ export const projects: Project[] = [
         body: [
           "End-to-end tracking in one place: menstrual cycle, nutrition, activity, sleep, mental wellbeing, and preventive care share a single timeline, instead of the fragmented single-purpose apps most women stitch together today.",
           "Senior Mode is a fully separate navigation model, not a scaled-up version of the standard UI: high-contrast typography, larger touch targets, and a short list of plain-language tiles ('My health', 'My medicines', 'My appointments') that the user chooses themselves in Settings, rather than a fixed menu.",
-          "Role-based access for three user types: the end user (Woman), a Wellness Coach with permission-gated visibility into a user's data, and an Admin managing users and content.",
-          "Frontend is built against a replaceable mock service layer (every feature calls a function in `src/services/*`, never `fetch` directly), so the real Express/PostgreSQL API, already scaffolded with JWT auth, can be wired in without touching any component.",
+          "Role-based access for three user types: the end user (Woman), a Wellness Coach who records assessments and consultations and sees only the parts of a client's record that match their specialities, and an Admin managing users, coaches, programmes and content.",
+          "Access is based on consent: each person decides who sees what. Family members can be given view-only or view-and-update access, and family access or a coach can be removed at any time.",
         ],
       },
       {
@@ -540,7 +540,8 @@ export const projects: Project[] = [
       {
         heading: "Status",
         body: [
-          "The Woman/end-user experience is complete against the mock service layer: authentication, onboarding, the full app shell, all core tracking modules, light/dark theming, and Senior Mode. The Express/PostgreSQL API exists alongside it; connecting the frontend to it end-to-end and building the Coach and Admin views is the next phase.",
+          "The web app is live on Vercel, backed by an Express and PostgreSQL API on Render. Daily tracking, habits and goals, insights with a PDF health report, Senior Mode, family access, and the coach and admin areas are built. The API has about 600 tests, including access control between accounts, and a Playwright suite covers the main journeys of each role.",
+          "Check-up schedules, condition patterns and activity plans stay switched off until a clinician has reviewed them. The Android app is built but not yet verified on a device, and there is no iPhone app.",
         ],
       },
     ],
@@ -583,7 +584,7 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: "Repository", href: "https://github.com/uthrahh/Reckitt-Dashboard", kind: "repo" },
+      { label: "Repository", href: "https://github.com/uthrahh/FMCG-Dashboard", kind: "repo" },
     ],
     sections: [
       {
@@ -750,41 +751,40 @@ export const projects: Project[] = [
         heading: "Status",
         body: [
           "Deployed and working end-to-end as two Databricks Apps in a personal Databricks workspace (also deployable to Vercel with the same proxy). The 37+ incident records visible in the system are genuine failed-run history from earlier testing, not incidents happening live right now, since the demo jobs' schedules are currently paused.",
+          "The public repository's main branch now holds a later, static demo of the console: sample data for 15 pipelines and 14 failure types, with a live Genie chat assistant. The live monitoring and rerun loop described here is not on that branch.",
         ],
       },
     ],
   },
   {
     slug: "task-goal-tracker",
-    title: "Luma: Task Management & Goal Tracking SaaS",
+    title: "LifeOS: Offline-First Life Planner",
     summary:
-      "A cross-platform SaaS unifying tasks, habits, goals, milestones, notes, calendar, notifications, and focus sessions in one place.",
+      "A personal life planner for phone and laptop that keeps its data on the device and works offline. It replaces Luma, an earlier Next.js version.",
     categories: ["Full-Stack", "Software Engineering"],
     technologies: [
-      "Next.js",
       "TypeScript",
       "React Native",
       "Expo",
+      "SQLite",
       "Supabase",
       "PostgreSQL",
-      "Tailwind CSS",
-      "Framer Motion",
-      "Google Calendar API",
-      "Web Push",
-      "Stripe",
+      "Zod",
+      "Zustand",
+      "Vitest",
     ],
     role: "Sole developer",
     context: "Independent project, in development",
     featured: false,
     status: "Product in development",
-    websiteUrl: "https://wayfare101.vercel.app/",
     cover: {
       kind: "product",
-      alt: "Luma app showing unified tasks, habits, and goals",
+      alt: "LifeOS app showing habits, goals, and trackers",
       aspect: "4/3",
     },
     links: [
-      { label: "Repository", href: "https://github.com/uthrahh/Task-Management-and-Goal-Tracking-SaaS", kind: "repo" },
+      { label: "Repository", href: "https://github.com/uthrahh/Luma", kind: "repo" },
+      { label: "Luma (earlier version)", href: "https://github.com/uthrahh/Luma/tree/luma-v1", kind: "repo" },
     ],
     sections: [
       {
@@ -794,16 +794,116 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: "What it does",
+        heading: "What it covers",
         body: [
-          "Unifies tasks, habits, goals, milestones, notes, calendar, notifications, and focus sessions into one cross-platform app, built for both web (Next.js) and mobile (React Native/Expo).",
+          "The plan covers habits, nested goals with progress that rolls up, trackers, a focus timer, a journal, a library, finance and planning tools, and a home-screen journal widget.",
+        ],
+      },
+      {
+        heading: "Architecture",
+        body: [
+          "One Expo and React Native codebase for the web and Android. Each device keeps its own SQLite database as the source of truth, so the app works with no network and no account.",
+          "Supabase is used as a replica, so that two devices can share data. Domain logic is plain TypeScript, separate from the interface and covered by tests.",
         ],
       },
       {
         heading: "Status",
-        body: ["In active development."],
+        body: [
+          "Phase 1, the foundation, is in progress. The data layer, sync engine, web app shell, and user-made widgets (a web pop-out and the Android home screen) are done. Live sync between devices is next.",
+        ],
       },
     ],
+  },
+  {
+    slug: "finos",
+    title: "FinOS: Private Money Planner",
+    summary:
+      "An offline money planner for salary, budgets, expenses, savings and goals, with a month-by-month forecast. Everything stays in the browser.",
+    categories: ["Software Engineering"],
+    technologies: ["JavaScript", "SVG charts", "Local storage", "Vercel"],
+    role: "Sole developer",
+    context: "Independent project",
+    featured: false,
+    status: "Completed",
+    websiteUrl: "https://finos-two.vercel.app",
+    links: [
+      { label: "Repository", href: "https://github.com/uthrahh/FinOS", kind: "repo" },
+    ],
+    sections: [
+      {
+        heading: "Problem",
+        body: [
+          "Planning from a first paycheque to retirement means putting salary, budgets, savings and goals into one picture. FinOS does that without sending any of those numbers off the device.",
+        ],
+      },
+      {
+        heading: "Solution",
+        body: [
+          "It covers salary and its variables, budgets, expenses, savings and goals, with a month-by-month forecast. An allowance mode shows what is left to spend and a daily amount.",
+          "Data is saved in the browser's local storage, and the page's Content-Security-Policy blocks all network access. Settings can export a backup.",
+          "The calculation engine is separate from the interface, handles money as integer paise, and has 20+ checks. The app builds to a single offline HTML file and can be installed on a phone's home screen.",
+        ],
+      },
+      {
+        heading: "Limits",
+        body: [
+          "Tax figures are estimates based on a simplified new regime, and forecasts are projections. Data does not sync between devices. It is not financial advice.",
+        ],
+      },
+    ],
+    cover: {
+      kind: "screenshot",
+      alt: "FinOS dashboard showing the amount left to spend and a forecast",
+      aspect: "4/3",
+    },
+  },
+  {
+    slug: "shieldmm",
+    title: "ShieldMM: Adversarial Market-Making Agent",
+    summary:
+      "A market-making agent designed to stay profitable and bounded while other traders try to exploit it, with the exchange simulator, adversaries and statistical tests used to check it.",
+    categories: ["Software Engineering", "Data Analytics & ML"],
+    technologies: ["Python", "Avellaneda–Stoikov model", "Order-book simulation", "Statistical testing", "Docker", "GitHub Actions"],
+    role: "Sole developer",
+    context: "Yubi Engineering Campus Challenge, Problem 3",
+    featured: false,
+    status: "Completed",
+    links: [
+      { label: "Repository", href: "https://github.com/uthrahh/shieldmm", kind: "repo" },
+    ],
+    sections: [
+      {
+        heading: "Problem",
+        body: [
+          "A market maker earns the spread by always quoting a price to buy and a price to sell. Some of the traders on the other side know more than it does or try to mislead it: informed traders, toxic order floods, spoofers who fake liquidity, and manipulators who push the price.",
+        ],
+      },
+      {
+        heading: "Solution",
+        body: [
+          "An Avellaneda–Stoikov market maker with seven online defences that estimate, from trades alone, how risky each side of the book is. A separate risk gate enforces hard limits whatever the strategy decides.",
+          "Around it are an exchange simulator with integer accounting, adversarial order flow, baseline agents, and a harness that compares agents on the same held-out seeds with confidence intervals and corrected significance tests.",
+          "An attack optimiser searches for the order flow that hurts the agent most. One attack it found led to the seventh defence. When the search was repeated, none of the 61 attacks made money for the attacker.",
+        ],
+      },
+      {
+        heading: "Limits",
+        body: [
+          "The simulator, adversaries and baselines are my own, so the profit figures describe this market model and not a real venue. The simulator reproduces 4 of 7 known patterns of real markets.",
+          "It does not win everywhere. Alone in the market, a simpler maker beats it in the toxic-burst regime, and a fixed-spread maker wins three head-to-head regimes by carrying large inventory.",
+        ],
+      },
+    ],
+    metrics: [
+      { label: "Held-out seeds", value: "30" },
+      { label: "Online defences", value: "7" },
+      { label: "Runtime dependencies", value: "0" },
+    ],
+    cover: {
+      kind: "dashboard",
+      alt: "ShieldMM report showing the leaderboard, equity and inventory",
+      aspect: "4/3",
+    },
   },
 ];
 
